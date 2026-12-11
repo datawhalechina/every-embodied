@@ -28,17 +28,22 @@
 
 ## 2. 运行方式
 
-在项目根目录执行：
+推荐使用 **Python 3.10–3.12**（以下版本组合已实测通过：`mujoco==3.7.0` + `ruckig==0.19.4`）。在项目根目录执行：
 
 ```bash
 # 必需依赖
-pip install mujoco
+pip install mujoco==3.7.0
 
-# 可选（推荐）：更平滑、更工程化的轨迹规划
-pip install ruckig
+# 可选（推荐）：更平滑、更工程化的轨迹规划（ruckig >= 0.17.3 要求 Python >= 3.9）
+# 未安装时脚本会自动回退到内置 quintic 插值，不影响运行
+pip install ruckig==0.19.4
 
 python examples/01_hello_every_embodied_mujoco.py
 ```
+
+> **常见问题（Python 3.8 安装 `ruckig` 报错）**：在 Python 3.8 下执行 `pip install ruckig` 会回退拉取旧源码包 `ruckig-0.15.3.tar.gz`，从而触发 `ERROR: Use build.targets instead of cmake.targets for scikit-build-core >= 0.10`。解决办法：
+> 1. **推荐**：新建或升级到 Python 3.10 / 3.11 / 3.12 环境，再安装 `mujoco==3.7.0` 与 `ruckig==0.19.4`；
+> 2. **如必须保留 Python 3.8**：直接跳过 `pip install ruckig`，运行脚本即可自动回退到 quintic 插值。
 
 如果图形界面无法启动（例如远程无显示环境），可以使用：
 

@@ -57,17 +57,17 @@
   git clone --depth 1 https://github.com/datawhalechina/every-embodied.git
   cd every-embodied
   
-  # 2. 创建并激活 Conda 环境
-  conda create -n embodied python=3.8
+  # 2. 创建并激活 Conda 环境（推荐 Python 3.10–3.12；ruckig >= 0.17.3 要求 Python >= 3.9）
+  conda create -n embodied python=3.11 -y
   conda activate embodied
   
-  # 3. 安装依赖并运行基础机械臂抓取 Demo
-  pip install mujoco
-  # 可选：更平滑的 jerk 限制轨迹规划
-  pip install ruckig
+  # 3. 安装已测试版本依赖并运行基础机械臂抓取 Demo
+  pip install mujoco==3.7.0
+  # 可选：更平滑的 jerk 限制轨迹规划（不安装也可运行，会自动回退到内置 quintic 插值）
+  pip install ruckig==0.19.4
   python examples/01_hello_every_embodied_mujoco.py
   ```
-  详细说明请见：`examples/README.md`
+  > 💡 如果仍在使用 Python 3.8，`pip install ruckig` 会回退到旧源码包并因 `scikit-build-core` 报错；推荐升级至 Python 3.10–3.12，或直接跳过 `ruckig` 安装运行。详细说明请见：`examples/README.md`
 
 
 
