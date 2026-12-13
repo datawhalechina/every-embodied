@@ -280,7 +280,12 @@
     <td width="33%" valign="top" align="center">
       <a href="./06-策略抓取或抓取VLA/大模型控制、VLA、VLM/23-Force-VLA水墨绘画与导纳力控实战/assets/shenshan-study-quad-4cam.mp4"><img src="./06-策略抓取或抓取VLA/大模型控制、VLA、VLM/23-Force-VLA水墨绘画与导纳力控实战/assets/shenshan-study-quad-preview.gif" width="100%" alt="AIRBOT P7 四机位书房水墨画《深山藏古寺》仿真预览"></a>
       <br><strong><a href="./06-策略抓取或抓取VLA/大模型控制、VLA、VLM/23-Force-VLA水墨绘画与导纳力控实战/README.md">AIRBOT P7 × Force-VLA 水墨画《深山藏古寺》</a></strong>
-      <br><sub>倾斜翘曲画板 · 四机位水墨作画</sub> · <a href="./06-策略抓取或抓取VLA/大模型控制、VLA、VLM/23-Force-VLA水墨绘画与导纳力控实战/assets/shenshan-study-quad-4cam.mp4">观看视频</a>
+      <br><sub>Isaac Sim 四机位书房 · 倾斜翘曲画板力控作画</sub> · <a href="./06-策略抓取或抓取VLA/大模型控制、VLA、VLM/23-Force-VLA水墨绘画与导纳力控实战/assets/shenshan-study-quad-4cam.mp4">观看视频</a>
+    </td>
+    <td width="33%" valign="top" align="center">
+      <a href="./06-策略抓取或抓取VLA/大模型控制、VLA、VLM/23-Force-VLA水墨绘画与导纳力控实战/assets/real-p7-bookmark-sequence.mp4"><img src="./06-策略抓取或抓取VLA/大模型控制、VLA、VLM/23-Force-VLA水墨绘画与导纳力控实战/assets/real-p7-bookmark-preview.gif" width="100%" alt="AIRBOT P7 真机多色宣纸书签作画与三视角洗笔实拍预览"></a>
+      <br><strong><a href="./06-策略抓取或抓取VLA/大模型控制、VLA、VLM/23-Force-VLA水墨绘画与导纳力控实战/README.md#11-真机实拍演示airbot-p7--g2p--地瓜-rdk-s600">AIRBOT P7 真机多色水墨书签</a></strong>
+      <br><sub>真机实拍 · 多色运笔、涡旋洗笔与三视角闭环</sub> · <a href="./06-策略抓取或抓取VLA/大模型控制、VLA、VLM/23-Force-VLA水墨绘画与导纳力控实战/assets/real-p7-bookmark-sequence.mp4">观看视频</a>
     </td>
   </tr>
 
@@ -336,7 +341,7 @@
 
   ## 🔥 News & Highlights
 
-  - **[2026-12-13]** 新增 [AIRBOT P7 × Force-VLA 水墨绘画与 500 Hz 导纳力控实战](./06-策略抓取或抓取VLA/大模型控制、VLA、VLM/23-Force-VLA水墨绘画与导纳力控实战/README.md)：完整开源 7-DoF 视觉版与 14-D 力觉版 $\pi_{0.5}$ 权重（Datawhale Hugging Face）、3 点/5 点触纸 Z 平面标定、500 Hz 混合 Z 导纳源码、RealSense D435i 双相机复现指南及四机位书房《深山藏古寺》演示视频。
+  - **[2026-12-13]** 新增 [AIRBOT P7 × Force-VLA 水墨绘画与 500 Hz 导纳力控实战](./06-策略抓取或抓取VLA/大模型控制、VLA、VLM/23-Force-VLA水墨绘画与导纳力控实战/README.md)：完整开源 AIRBOT P7 真机多色宣纸作画与三视角洗笔实拍序列、7-DoF 视觉版与 14-D 力觉版 $\pi_{0.5}$ 权重（Datawhale Hugging Face）、223 MB 自包含 3D CAD 与书房资产包、3 点/5 点触纸 Z 平面标定与 500 Hz 导纳源码、RealSense D435i 双相机复现指南及四机位书房《深山藏古寺》仿真视频。
 
   - **[2026-11-13]** 新增 [NimCritic 与机器人过程奖励](./05-具身场景的深度和强化学习/09-NimCritic与机器人过程奖励/README.md)：配合官方视频与交互示例，理解进度预测、失败回退、奖励塑形和相关模型。
 
@@ -448,7 +453,7 @@
   <span id="sota"></span>
   ## 📽️视频教程
 
-  AIRBOT P7 × Force-VLA 水墨画《深山藏古寺》：[四机位书房演示（49s）](./06-策略抓取或抓取VLA/大模型控制、VLA、VLM/23-Force-VLA水墨绘画与导纳力控实战/assets/shenshan-study-quad-4cam.mp4) · [实时力控遥测 HUD](./06-策略抓取或抓取VLA/大模型控制、VLA、VLM/23-Force-VLA水墨绘画与导纳力控实战/assets/shenshan-route-a-force-hud.mp4) · [完整源码与权重教程](./06-策略抓取或抓取VLA/大模型控制、VLA、VLM/23-Force-VLA水墨绘画与导纳力控实战/README.md)
+  AIRBOT P7 × Force-VLA 水墨绘画与导纳力控：[真机多色作画与三视角洗笔实拍（44s）](./06-策略抓取或抓取VLA/大模型控制、VLA、VLM/23-Force-VLA水墨绘画与导纳力控实战/assets/real-p7-bookmark-sequence.mp4) · [《深山藏古寺》四机位书房仿真（49s）](./06-策略抓取或抓取VLA/大模型控制、VLA、VLM/23-Force-VLA水墨绘画与导纳力控实战/assets/shenshan-study-quad-4cam.mp4) · [实时力控遥测 HUD](./06-策略抓取或抓取VLA/大模型控制、VLA、VLM/23-Force-VLA水墨绘画与导纳力控实战/assets/shenshan-route-a-force-hud.mp4) · [完整源码与权重教程](./06-策略抓取或抓取VLA/大模型控制、VLA、VLM/23-Force-VLA水墨绘画与导纳力控实战/README.md)
 
   G0.5 × 机器人弹琴：[《我爱你，中国》音乐室成片](./06-策略抓取或抓取VLA/大模型控制、VLA、VLM/20-GPT6-Astra机器人弹琴与上下文工程/assets/piano-xiaohongshu.mp4) · [钢琴移位续弹视频](./06-策略抓取或抓取VLA/大模型控制、VLA、VLM/20-GPT6-Astra机器人弹琴与上下文工程/assets/piano-relocation-performance.mp4) · [开源复现教程](./06-策略抓取或抓取VLA/大模型控制、VLA、VLM/20-GPT6-Astra机器人弹琴与上下文工程/README.md)
 

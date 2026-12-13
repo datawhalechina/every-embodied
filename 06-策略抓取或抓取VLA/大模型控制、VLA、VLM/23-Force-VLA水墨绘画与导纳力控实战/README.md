@@ -11,6 +11,26 @@
 
 ## 一、演示视频与核心效果
 
+### 1.1 真机实拍演示（AIRBOT P7 + G2P + 地瓜 RDK S600）
+
+下方动态预览收录了现场真机连续作画的四段实拍序列（全片 `44 s`，带清晰画面标注），从空白生宣书签起笔，完整展示多色蘸墨、宣纸运笔、不锈钢水盆涡旋洗笔与海绵吸干闭环：
+
+| AIRBOT P7 真机多色宣纸作画与三视角洗笔序列（实拍 · 44 s） |
+| :---: |
+| [![AIRBOT P7 真机多色宣纸作画与三视角洗笔预览](assets/real-p7-bookmark-preview.gif)](assets/real-p7-bookmark-sequence.mp4) |
+| **点击动态图播放完整 720p 真机实拍视频**（[下载 1080p 原片](https://huggingface.co/Datawhale/mindscape-bookmark-force-vla/blob/main/videos/real_p7_bookmark_sequence_1080p.mp4)） |
+
+![AIRBOT P7 真机实拍关键画面：青峰红梅、红日飞燕小亭与三视角涡旋洗笔](assets/real-p7-finished-gallery.jpg)
+
+- **硬件与感知配置（真机现场实录）**：AIRBOT P7 七轴机械臂 + G2P 平行夹爪直夹毛笔、地瓜 **RDK S600** 边缘计算盒、12 格水彩调色盘、不锈钢涡旋洗笔盆与海绵吸干区；画面同步呈现 **DJI 主视角 + Orbbec Gemini 336L 顶视 3D + Logitech C931 近景** 三机位及腕部 RealSense 相机。
+- **四段真机内容**：① 真机实画「青峰 · 红梅」多色书签从零完稿；② 真机实画「红日 · 飞燕 · 小亭」多色书签从零完稿；③ B1 `69` 笔 5 色全流程三视角同框（蘸墨 → 运笔 → 换色）；④ 实机触底涡旋洗笔与海绵吸干闭环。
+
+---
+
+### 1.2 高保真物理仿真与 Force-VLA 力控演示（MuJoCo 500 Hz + Isaac Sim 5.1 RTX）
+
+在真机系统之上，为系统验证**未知垫高、双轴倾斜与局部翘曲画板**下的力控泛化能力，我们在工作站 GPU 上搭建了 1:1 运动学高保真物理仿真环境（原厂 `AirBot_P7_URDF_V5` + G2P 夹爪 + 10-DOF 柔性毛笔 + 112×112 浅水波洗笔 + 双层粘弹性海绵），并串联实跑 `pi05_force_v1` 与 500 Hz 导纳内环：
+
 | 路线 A《深山藏古寺》四机位书房（明亮日光 · 49 s） | 路线 A 实时力控遥测 HUD（`Fz` + `dz_adm` · 49 s） |
 | :---: | :---: |
 | [![路线 A《深山藏古寺》四机位书房演示](assets/shenshan-study-quad-poster.jpg)](assets/shenshan-study-quad-4cam.mp4) | [![路线 A 实时力控遥测 HUD 演示](assets/shenshan-route-a-hud-poster.jpg)](assets/shenshan-route-a-force-hud.mp4) |
@@ -21,9 +41,9 @@
 | [![三层串联 Force-VLA 书签实时力控 HUD](assets/bookmark-3layer-hud-poster.jpg)](assets/bookmark-3layer-force-hud.mp4) |
 | 未知桌面偏移 `(+4.0, -3.0, +2.2) mm` 下串联运行 `pi05_force_v1`、3 点 Z 标定与 500 Hz 导纳 |
 
-> **点击上方任意封面可播放仓库内 720p 演示视频**；如需 **1080p 无损高清原片**，可前往 [Datawhale Hugging Face `videos/` 目录](https://huggingface.co/Datawhale/mindscape-bookmark-force-vla/tree/main/videos) 或 [GitHub Release `v2.0-force-vla`](https://github.com/Ethan-Chen-plus/ddc2026-mindscape-bookmark/releases/tag/v2.0-force-vla)。上述三段视频均为工作站 GPU 上的 **MuJoCo 500 Hz 物理仿真 + Isaac Sim 5.1 RTX 路径追踪渲染**（原厂 `AirBot_P7_URDF_V5` + G2P 夹爪 + 10-DOF 柔性毛笔 + 112×112 浅水波洗笔 + 双层粘弹性海绵）。
+> **点击上方任意封面可播放仓库内 720p 演示视频**；如需 **1080p 无损高清原片**（含真机实拍与仿真渲染），可前往 [Datawhale Hugging Face `videos/` 目录](https://huggingface.co/Datawhale/mindscape-bookmark-force-vla/tree/main/videos) 或 [GitHub Release `v2.0-force-vla`](https://github.com/Ethan-Chen-plus/ddc2026-mindscape-bookmark/releases/tag/v2.0-force-vla)。
 
-### 你可以在视频中观察到的物理与控制细节
+### 你可以在仿真视频中观察到的物理与控制细节
 
 1. **真实物理接触与柔体交互**：毛笔只有在笔毫真正压到生宣画板时才落墨（`air_ink_events = 0`）；洗笔盆内呈现真实 3D 浅水波与墨汁涡旋扩散（最大波幅 `2.69 mm`）；黄色吸水海绵记录粘弹性压痕（`3.10 mm`）与毛细染墨。
 2. **倾斜翘曲画板上的零过压作画**：路线 A 中画板底部垫有可见的倾斜楔块（未知抬升 `dz0 = +2.40 mm`、双轴倾角 `slope_x = +0.008, slope_y = -0.006`、叠加 `±0.45 mm` 局部翘曲，最高抬升超 `4 mm`）。系统先以 5 点触纸力标定恢复倾斜平面，再由 500 Hz 导纳内环全程实时调整 `dz_adm`，7,417 笔全程 `max Fz = 0.985 N`（低于 `1.20 N` 过压红线，`over_press = 0`）。
