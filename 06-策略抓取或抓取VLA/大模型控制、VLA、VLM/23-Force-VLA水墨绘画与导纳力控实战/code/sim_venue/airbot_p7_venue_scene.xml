@@ -1,0 +1,243 @@
+<mujoco model="airbot_p7_g2p_venue_painting">
+  <compiler angle="radian" coordinate="local" inertiafromgeom="auto"/>
+  <option timestep="0.002" gravity="0 0 -9.81" integrator="implicitfast" cone="elliptic"/>
+
+  <visual>
+    <global offwidth="1280" offheight="960"/>
+    <quality shadowsize="2048"/>
+    <map znear="0.008" zfar="5.0"/>
+    <headlight ambient="0.34 0.34 0.36" diffuse="0.38 0.38 0.40" specular="0.16 0.16 0.16"/>
+  </visual>
+
+  <asset>
+    <texture type="skybox" builtin="gradient" rgb1="0.92 0.94 0.97" rgb2="0.76 0.80 0.86" width="256" height="256"/>
+    <texture name="cloth_tex" type="2d" builtin="checker" rgb1="0.13 0.14 0.16" rgb2="0.15 0.16 0.18" width="128" height="128"/>
+    <material name="venue_cloth" texture="cloth_tex" texrepeat="10 8" specular="0.04" shininess="0.08"/>
+    <texture name="live_bookmark_tex" type="2d" file="venue_live_canvas.png"/>
+    <material name="live_bookmark_mat" texture="live_bookmark_tex" specular="0.03" shininess="0.03"/>
+    <material name="p7_matte" rgba="0.15 0.16 0.18 1" specular="0.32" shininess="0.42"/>
+    <material name="p7_silver" rgba="0.76 0.78 0.81 1" specular="0.65" shininess="0.75"/>
+    <material name="p7_led_idle" rgba="0.95 0.78 0.15 1" emission="0.80"/>
+    <material name="g2p_alloy" rgba="0.22 0.24 0.28 1" specular="0.45" shininess="0.55"/>
+    <material name="cam_336l" rgba="0.18 0.19 0.22 1" specular="0.40" shininess="0.50"/>
+    <material name="brush_wood" rgba="0.16 0.40 0.26 1" specular="0.25" shininess="0.35"/>
+    <material name="brush_ferrule" rgba="0.84 0.86 0.88 1" specular="0.80" shininess="0.90"/>
+    <material name="brush_hair" rgba="0.45 0.28 0.14 1" specular="0.10" shininess="0.10"/>
+    <material name="board_black" rgba="0.11 0.12 0.14 1" specular="0.12" shininess="0.18"/>
+    <material name="gold_corner" rgba="0.82 0.68 0.32 1" specular="0.70" shininess="0.80"/>
+    <material name="kraft_border" rgba="0.74 0.64 0.48 1" specular="0.05" shininess="0.05"/>
+    <material name="sponge_yellow" rgba="0.96 0.82 0.24 1" specular="0.02" shininess="0.02"/>
+  </asset>
+
+  <worldbody>
+    <light pos="0.35 -0.30 1.30" dir="0 0.15 -1" diffuse="0.46 0.46 0.46" directional="true"/>
+    <light pos="0.30 0.40 1.15" dir="0 -0.20 -1" diffuse="0.22 0.22 0.24" directional="true"/>
+
+    <!-- Venue black tablecloth tabletop (Z = 0.0) -->
+    <geom name="venue_table" type="box" pos="0.30 0.0 -0.020" size="0.58 0.52 0.020" material="venue_cloth"/>
+
+    <!-- Studio & Top Cameras -->
+    <camera name="venue_overview" pos="0.66 -0.46 0.46" xyaxes="0.779213 0.626759 -0.000000 -0.326320 0.405695 0.853772" fovy="46"/>
+    <camera name="top_cam" pos="0.335 0.010 0.620" xyaxes="0 1 0 -1 0 0" fovy="52"/>
+
+    <!-- Black drawing board with gold corners + bottom metal clip -->
+    <body name="drawing_board" pos="0.3500 0.0000 0.0015">
+      <geom name="board_slab" type="box" pos="0 0 0" size="0.1500 0.1100 0.0015" material="board_black"/>
+      <geom name="board_c1" type="box" pos="0.1420 0.1020 0.0018" size="0.008 0.008 0.0005" material="gold_corner" contype="0" conaffinity="0"/>
+      <geom name="board_c2" type="box" pos="0.1420 -0.1020 0.0018" size="0.008 0.008 0.0005" material="gold_corner" contype="0" conaffinity="0"/>
+      <geom name="board_c3" type="box" pos="-0.1420 0.1020 0.0018" size="0.008 0.008 0.0005" material="gold_corner" contype="0" conaffinity="0"/>
+      <geom name="board_c4" type="box" pos="-0.1420 -0.1020 0.0018" size="0.008 0.008 0.0005" material="gold_corner" contype="0" conaffinity="0"/>
+    </body>
+
+    <!-- 54.5 x 173 mm Bookmark Paper + Metal Clip at bottom (+X end) -->
+    <body name="bookmark_paper" pos="0.3445 0.0000 0.0034">
+      <geom name="bookmark_kraft" type="box" pos="0 0 0" size="0.0900 0.0300 0.0004" material="kraft_border" contype="0" conaffinity="0"/>
+      <!-- Rotate core geom -90 deg around Z so texture U (+cx_mm) maps to +Y and texture V (top->bottom +cy_mm) maps to +X! -->
+      <geom name="bookmark_core" type="box" pos="0 0 0.0002" quat="0.7071068 0 0 -0.7071068" size="0.0272 0.0865 0.0004" material="live_bookmark_mat" contype="0" conaffinity="0"/>
+      <geom name="bookmark_hole" type="cylinder" pos="-0.0795 0 0.0007" size="0.0026 0.0003" rgba="0.15 0.15 0.16 1" contype="0" conaffinity="0"/>
+      <geom name="bottom_metal_clip" type="box" pos="0.0815 0 0.0022" size="0.007 0.032 0.0018" material="p7_silver" contype="0" conaffinity="0"/>
+      <site name="paper_top_center" pos="-0.0865 0 0.0008" size="0.0025" rgba="0.1 0.9 0.3 0.7"/>
+      <site name="paper_bot_center" pos="0.0715 0 0.0008" size="0.0025" rgba="0.1 0.9 0.3 0.7"/>
+    </body>
+
+    <!-- Yellow Absorbent Sponge Pad (3 distinct capillary blot spots) -->
+    <body name="yellow_sponge" pos="0.3200 0.0950 0.0000">
+      <geom name="sponge_tray" type="box" pos="0 0 0.002" size="0.0365 0.0280 0.002" rgba="0.20 0.22 0.25 1"/>
+      <geom name="sponge_pad" type="box" pos="0 0 0.0140" size="0.0325 0.0240 0.0100" material="sponge_yellow" contype="0" conaffinity="0"/>
+      <site name="site_sponge_0" pos="-0.0140 -0.0080 0.0240" size="0.0028" rgba="1 0.55 0 0.8"/>
+      <site name="site_sponge_1" pos="0.0000 0.0080 0.0240" size="0.0028" rgba="1 0.55 0 0.8"/>
+      <site name="site_sponge_2" pos="0.0140 -0.0050 0.0240" size="0.0028" rgba="1 0.55 0 0.8"/>
+    </body>
+
+    <!-- Safe North Corridor Gate -->
+    <site name="north_gate" pos="0.3400 0.0780 0.0680" size="0.004" rgba="0.3 0.9 0.5 0.4"/>
+
+    <body name="palette_2x6_box" pos="0.3550 -0.1280 0.0000" quat="1.000000 0 0 0.000000">
+      <geom name="pal_base" type="box" pos="0 0 0.0015" size="0.0975 0.0365 0.0015" rgba="0.16 0.18 0.20 1"/>
+      <geom name="pal_w_px" type="box" pos="0.0965 0 0.0165" size="0.0010 0.0365 0.0135" rgba="0.22 0.24 0.27 1"/>
+      <geom name="pal_w_nx" type="box" pos="-0.0965 0 0.0165" size="0.0010 0.0365 0.0135" rgba="0.22 0.24 0.27 1"/>
+      <geom name="pal_w_py" type="box" pos="0 0.0355 0.0165" size="0.0955 0.0010 0.0135" rgba="0.22 0.24 0.27 1"/>
+      <geom name="pal_w_ny" type="box" pos="0 -0.0355 0.0165" size="0.0955 0.0010 0.0135" rgba="0.22 0.24 0.27 1"/>
+      <geom name="pal_div_mid" type="box" pos="0 0 0.0165" size="0.0955 0.0009 0.0135" rgba="0.88 0.89 0.91 1"/>
+      <geom name="pal_div_r1" type="box" pos="-0.0630 0 0.0165" size="0.0009 0.0345 0.0135" rgba="0.88 0.89 0.91 1"/>
+      <geom name="pal_div_r2" type="box" pos="-0.0315 0 0.0165" size="0.0009 0.0345 0.0135" rgba="0.88 0.89 0.91 1"/>
+      <geom name="pal_div_r3" type="box" pos="0.0000 0 0.0165" size="0.0009 0.0345 0.0135" rgba="0.88 0.89 0.91 1"/>
+      <geom name="pal_div_r4" type="box" pos="0.0315 0 0.0165" size="0.0009 0.0345 0.0135" rgba="0.88 0.89 0.91 1"/>
+      <geom name="pal_div_r5" type="box" pos="0.0630 0 0.0165" size="0.0009 0.0345 0.0135" rgba="0.88 0.89 0.91 1"/>
+      <geom name="pal_floor_0_0" type="box" pos="-0.0788 -0.0165 0.0034" size="0.0138 0.0142 0.0004" rgba="0.95 0.95 0.96 1" contype="0" conaffinity="0"/>
+      <geom name="pal_ink_lemon" type="box" pos="-0.0788 -0.0165 0.0055" size="0.0136 0.0140 0.0025" rgba="0.95 0.80 0.14 0.94" contype="0" conaffinity="0"/>
+      <site name="dip_lemon" pos="-0.0788 -0.0165 0.0055" size="0.0028" rgba="0.95 0.80 0.14 0.85"/>
+      <geom name="pal_floor_0_1" type="box" pos="-0.0788 0.0165 0.0034" size="0.0138 0.0142 0.0004" rgba="0.95 0.95 0.96 1" contype="0" conaffinity="0"/>
+      <geom name="pal_ink_scarlet" type="box" pos="-0.0788 0.0165 0.0055" size="0.0136 0.0140 0.0025" rgba="0.84 0.15 0.16 0.94" contype="0" conaffinity="0"/>
+      <site name="dip_scarlet" pos="-0.0788 0.0165 0.0055" size="0.0028" rgba="0.84 0.15 0.16 0.85"/>
+      <geom name="pal_floor_1_0" type="box" pos="-0.0473 -0.0165 0.0034" size="0.0138 0.0142 0.0004" rgba="0.95 0.95 0.96 1" contype="0" conaffinity="0"/>
+      <geom name="pal_ink_sky" type="box" pos="-0.0473 -0.0165 0.0055" size="0.0136 0.0140 0.0025" rgba="0.12 0.56 0.84 0.94" contype="0" conaffinity="0"/>
+      <site name="dip_sky" pos="-0.0473 -0.0165 0.0055" size="0.0028" rgba="0.12 0.56 0.84 0.85"/>
+      <geom name="pal_floor_1_1" type="box" pos="-0.0473 0.0165 0.0034" size="0.0138 0.0142 0.0004" rgba="0.95 0.95 0.96 1" contype="0" conaffinity="0"/>
+      <geom name="pal_ink_violet" type="box" pos="-0.0473 0.0165 0.0055" size="0.0136 0.0140 0.0025" rgba="0.36 0.24 0.72 0.94" contype="0" conaffinity="0"/>
+      <site name="dip_violet" pos="-0.0473 0.0165 0.0055" size="0.0028" rgba="0.36 0.24 0.72 0.85"/>
+      <geom name="pal_floor_2_0" type="box" pos="-0.0158 -0.0165 0.0034" size="0.0138 0.0142 0.0004" rgba="0.95 0.95 0.96 1" contype="0" conaffinity="0"/>
+      <geom name="pal_ink_bronze" type="box" pos="-0.0158 -0.0165 0.0055" size="0.0136 0.0140 0.0025" rgba="0.22 0.50 0.26 0.94" contype="0" conaffinity="0"/>
+      <site name="dip_bronze" pos="-0.0158 -0.0165 0.0055" size="0.0028" rgba="0.22 0.50 0.26 0.85"/>
+      <geom name="pal_floor_2_1" type="box" pos="-0.0158 0.0165 0.0034" size="0.0138 0.0142 0.0004" rgba="0.95 0.95 0.96 1" contype="0" conaffinity="0"/>
+      <geom name="pal_ink_sepia" type="box" pos="-0.0158 0.0165 0.0055" size="0.0136 0.0140 0.0025" rgba="0.14 0.13 0.14 0.94" contype="0" conaffinity="0"/>
+      <site name="dip_sepia" pos="-0.0158 0.0165 0.0055" size="0.0028" rgba="0.14 0.13 0.14 0.85"/>
+      <geom name="pal_floor_3_0" type="box" pos="0.0158 -0.0165 0.0034" size="0.0138 0.0142 0.0004" rgba="0.95 0.95 0.96 1" contype="0" conaffinity="0"/>
+      <geom name="pal_floor_3_1" type="box" pos="0.0158 0.0165 0.0034" size="0.0138 0.0142 0.0004" rgba="0.95 0.95 0.96 1" contype="0" conaffinity="0"/>
+      <geom name="pal_floor_4_0" type="box" pos="0.0473 -0.0165 0.0034" size="0.0138 0.0142 0.0004" rgba="0.95 0.95 0.96 1" contype="0" conaffinity="0"/>
+      <geom name="pal_floor_4_1" type="box" pos="0.0473 0.0165 0.0034" size="0.0138 0.0142 0.0004" rgba="0.95 0.95 0.96 1" contype="0" conaffinity="0"/>
+      <geom name="pal_floor_5_0" type="box" pos="0.0788 -0.0165 0.0034" size="0.0138 0.0142 0.0004" rgba="0.95 0.95 0.96 1" contype="0" conaffinity="0"/>
+      <geom name="pal_floor_5_1" type="box" pos="0.0788 0.0165 0.0034" size="0.0138 0.0142 0.0004" rgba="0.95 0.95 0.96 1" contype="0" conaffinity="0"/>
+    </body>
+    <body name="silver_wash_basin" pos="0.3450 0.1720 0.0000">
+      <geom name="basin_bottom" type="cylinder" pos="0 0 0.0015" size="0.0650 0.0015" rgba="0.78 0.80 0.83 1"/>
+      <geom name="basin_wall_0" type="box" pos="0.0635 0.0000 0.0255" quat="1.000000 0 0 0.000000" size="0.0015 0.0131 0.0225" rgba="0.80 0.82 0.86 1"/>
+      <geom name="basin_wall_1" type="box" pos="0.0587 0.0243 0.0255" quat="0.980785 0 0 0.195090" size="0.0015 0.0131 0.0225" rgba="0.80 0.82 0.86 1"/>
+      <geom name="basin_wall_2" type="box" pos="0.0449 0.0449 0.0255" quat="0.923880 0 0 0.382683" size="0.0015 0.0131 0.0225" rgba="0.80 0.82 0.86 1"/>
+      <geom name="basin_wall_3" type="box" pos="0.0243 0.0587 0.0255" quat="0.831470 0 0 0.555570" size="0.0015 0.0131 0.0225" rgba="0.80 0.82 0.86 1"/>
+      <geom name="basin_wall_4" type="box" pos="0.0000 0.0635 0.0255" quat="0.707107 0 0 0.707107" size="0.0015 0.0131 0.0225" rgba="0.80 0.82 0.86 1"/>
+      <geom name="basin_wall_5" type="box" pos="-0.0243 0.0587 0.0255" quat="0.555570 0 0 0.831470" size="0.0015 0.0131 0.0225" rgba="0.80 0.82 0.86 1"/>
+      <geom name="basin_wall_6" type="box" pos="-0.0449 0.0449 0.0255" quat="0.382683 0 0 0.923880" size="0.0015 0.0131 0.0225" rgba="0.80 0.82 0.86 1"/>
+      <geom name="basin_wall_7" type="box" pos="-0.0587 0.0243 0.0255" quat="0.195090 0 0 0.980785" size="0.0015 0.0131 0.0225" rgba="0.80 0.82 0.86 1"/>
+      <geom name="basin_wall_8" type="box" pos="-0.0635 0.0000 0.0255" quat="0.000000 0 0 1.000000" size="0.0015 0.0131 0.0225" rgba="0.80 0.82 0.86 1"/>
+      <geom name="basin_wall_9" type="box" pos="-0.0587 -0.0243 0.0255" quat="-0.195090 0 0 0.980785" size="0.0015 0.0131 0.0225" rgba="0.80 0.82 0.86 1"/>
+      <geom name="basin_wall_10" type="box" pos="-0.0449 -0.0449 0.0255" quat="-0.382683 0 0 0.923880" size="0.0015 0.0131 0.0225" rgba="0.80 0.82 0.86 1"/>
+      <geom name="basin_wall_11" type="box" pos="-0.0243 -0.0587 0.0255" quat="-0.555570 0 0 0.831470" size="0.0015 0.0131 0.0225" rgba="0.80 0.82 0.86 1"/>
+      <geom name="basin_wall_12" type="box" pos="-0.0000 -0.0635 0.0255" quat="-0.707107 0 0 0.707107" size="0.0015 0.0131 0.0225" rgba="0.80 0.82 0.86 1"/>
+      <geom name="basin_wall_13" type="box" pos="0.0243 -0.0587 0.0255" quat="-0.831470 0 0 0.555570" size="0.0015 0.0131 0.0225" rgba="0.80 0.82 0.86 1"/>
+      <geom name="basin_wall_14" type="box" pos="0.0449 -0.0449 0.0255" quat="-0.923880 0 0 0.382683" size="0.0015 0.0131 0.0225" rgba="0.80 0.82 0.86 1"/>
+      <geom name="basin_wall_15" type="box" pos="0.0587 -0.0243 0.0255" quat="-0.980785 0 0 0.195090" size="0.0015 0.0131 0.0225" rgba="0.80 0.82 0.86 1"/>
+      <geom name="basin_water" type="cylinder" pos="0 0 0.0360" size="0.0610 0.0015" rgba="0.58 0.78 0.90 0.62" contype="0" conaffinity="0"/>
+      <site name="site_wash_center" pos="0 0 0.0180" size="0.004" rgba="0.2 0.8 1.0 0.75"/>
+    </body>
+
+    <!-- ==================== FK-VERIFIED AIRBOT P7 (SN: 7A12CW2644000127) ==================== -->
+    <body name="p7_base" pos="0 0 0">
+      <geom name="p7_mount_plate" type="box" pos="0 0 0.005" size="0.068 0.068 0.005" material="p7_matte" contype="0" conaffinity="0"/>
+      <geom name="p7_pedestal" type="cylinder" pos="0 0 0.062" size="0.052 0.056" material="p7_matte" contype="0" conaffinity="0"/>
+      <geom name="p7_base_ring" type="cylinder" pos="0 0 0.118" size="0.053 0.0025" material="p7_silver" contype="0" conaffinity="0"/>
+      <!-- Power button LED on -X back panel (confirming base orientation!) -->
+      <geom name="p7_pwr_btn" type="cylinder" fromto="-0.051 0 0.036 -0.054 0 0.036" size="0.006" rgba="0.92 0.95 1.0 1" contype="0" conaffinity="0"/>
+
+      <!-- J1: Base Yaw (+Z) -->
+      <body name="p7_link1" pos="0 0 0.163817">
+        <joint name="p7_j1" type="hinge" axis="0 0 1" range="-2.962900 2.962900" limited="true" damping="2.5"/>
+        <geom name="p7_j1_turret" type="cylinder" fromto="0 0 -0.044 0 0 0.010" size="0.047" material="p7_matte" contype="0" conaffinity="0"/>
+
+        <!-- J2: Shoulder Pitch (-Y! 0 rad has upper arm canted 50.12 deg back; +J2 pitches down/forward, -J2 pitches back) -->
+        <body name="p7_link2" pos="-0.000812 0 0">
+          <joint name="p7_j2" type="hinge" axis="0 -1 0" range="-2.579100 0.833700" limited="true" damping="2.5"/>
+          <geom name="p7_j2_drum" type="cylinder" fromto="0 -0.048 0 0 0.048 0" size="0.046" material="p7_matte" contype="0" conaffinity="0"/>
+          <geom name="p7_upper_a" type="capsule" fromto="0 0 0 -0.090608 0 0.075709" size="0.038" material="p7_matte" contype="0" conaffinity="0"/>
+
+          <!-- J3: Upper Arm Roll (along canted upper arm u3) -->
+          <body name="p7_link3" pos="-0.090608 0.000000 0.075709">
+            <joint name="p7_j3" type="hinge" axis="-0.767378 0.000000 0.641195" range="-2.962900 2.962900" limited="true" damping="1.8"/>
+            <geom name="p7_j3_ring" type="cylinder" fromto="0.002302 0 -0.001924 -0.002302 0 0.001924" size="0.039" material="p7_silver" contype="0" conaffinity="0"/>
+            <geom name="p7_upper_b" type="capsule" fromto="0 0 0 -0.071861 0 0.083979" size="0.036" material="p7_matte" contype="0" conaffinity="0"/>
+
+            <!-- J4: Elbow Pitch (+Y) -->
+            <body name="p7_link4" pos="-0.071861 0.000000 0.083979">
+              <joint name="p7_j4" type="hinge" axis="0 1 0" range="-2.439500 0.170500" limited="true" damping="1.8"/>
+              <geom name="p7_j4_drum" type="cylinder" fromto="0 -0.043 0 0 0.043 0" size="0.040" material="p7_matte" contype="0" conaffinity="0"/>
+              <geom name="p7_fore_a" type="capsule" fromto="0 0 0 0.142754 0 0" size="0.032" material="p7_matte" contype="0" conaffinity="0"/>
+
+              <!-- J5: Forearm Roll (+X) -->
+              <body name="p7_link5" pos="0.142754 0 0">
+                <joint name="p7_j5" type="hinge" axis="1 0 0" range="-2.962900 2.962900" limited="true" damping="1.2"/>
+                <geom name="p7_j5_ring" type="cylinder" fromto="-0.003 0 0 0.003 0 0" size="0.033" material="p7_silver" contype="0" conaffinity="0"/>
+                <geom name="p7_fore_b" type="capsule" fromto="0 0 0 0.116650 0 0" size="0.030" material="p7_matte" contype="0" conaffinity="0"/>
+                <geom name="p7_wrist_yoke" type="box" pos="0.132650 0 0" size="0.024 0.026 0.034" material="p7_matte" contype="0" conaffinity="0"/>
+
+                <!-- J6: Spherical Wrist Yaw (+Z) -->
+                <body name="p7_link6" pos="0.154650 0 0">
+                  <joint name="p7_j6" type="hinge" axis="0 0 1" range="-0.781400 0.781400" limited="true" damping="0.9"/>
+                  <geom name="p7_j6_cyl" type="cylinder" fromto="0 0 -0.036 0 0 0.036" size="0.028" material="p7_matte" contype="0" conaffinity="0"/>
+
+                  <!-- J7: Spherical Wrist Pitch (-Y! Negative J7 pitches tool +X nose-down!) -->
+                  <body name="p7_link7" pos="0.004018 0 0">
+                    <joint name="p7_j7" type="hinge" axis="0 -1 0" range="-1.566800 1.217700" limited="true" damping="0.9"/>
+                    <geom name="p7_j7_drum" type="cylinder" fromto="0 -0.030 0 0 0.030 0" size="0.027" material="p7_matte" contype="0" conaffinity="0"/>
+                    <geom name="p7_flange_neck" type="cylinder" fromto="0 0 0 0.062142 0 0" size="0.027" material="p7_matte" contype="0" conaffinity="0"/>
+                    <geom name="p7_status_led" type="cylinder" fromto="0.053142 0 0 0.058142 0 0" size="0.0285" material="p7_led_idle" contype="0" conaffinity="0"/>
+
+                    <!-- Tool Flange (matches real `get_end_pose()` when no EEF is attached!) -->
+                    <body name="tool_flange" pos="0.062142 0 0">
+                      <site name="p7_flange_tcp" pos="0 0 0" size="0.003" rgba="1 0.2 0.2 0.7"/>
+                      <!-- Exact `get_end_pose()` TCP site when `eef_type == 'G2P'` -->
+                      <site name="p7_g2p_tcp" pos="0.109202 0 0" size="0.003" rgba="0.2 0.9 1.0 0.7"/>
+
+                      <!-- Orbbec Gemini 336L Wrist Camera (VID_2BC5&PID_0807 verified on venue P7) -->
+                      <geom name="g336l_mount" type="box" pos="0.018 0 0.038" size="0.012 0.014 0.016" material="g2p_alloy" contype="0" conaffinity="0"/>
+                      <geom name="g336l_body" type="box" pos="0.0320 0.0000 0.0560" size="0.015 0.045 0.014" material="cam_336l" contype="0" conaffinity="0"/>
+                      <camera name="gemini_336l_wrist" pos="0.0320 0.0000 0.0560" xyaxes="0.000000 -1.000000 0.000000 0.307796 0.000000 0.951452" fovy="62.0"/>
+
+                      <!-- Actuated AIRBOT G2P Parallel Gripper (0..95 mm total opening, 164.2 mm closed length) -->
+                      <geom name="g2p_housing" type="cylinder" fromto="0 0 0 0.068 0 0" size="0.028" material="g2p_alloy" contype="0" conaffinity="0"/>
+                      <geom name="g2p_bridge" type="box" pos="0.084 0 0" size="0.016 0.026 0.018" material="g2p_alloy" contype="0" conaffinity="0"/>
+
+                      <!-- Left & Right G2P Fingers (0 = flush contact on Ø8.4 mm brush handle; +0.0475 m each = 95 mm open) -->
+                      <body name="g2p_left_finger" pos="0.128 0.0102 0">
+                        <joint name="g2p_left_joint" type="slide" axis="0 1 0" range="0.0 0.0475" limited="true" damping="4.0"/>
+                        <geom name="g2p_link_l" type="capsule" fromto="-0.038 0.008 0 -0.008 0.002 0" size="0.0045" material="g2p_alloy" contype="0" conaffinity="0"/>
+                        <geom name="g2p_pad_l" type="box" pos="0 0 0" size="0.036 0.006 0.011" material="g2p_alloy" contype="0" conaffinity="0"/>
+                      </body>
+                      <body name="g2p_right_finger" pos="0.128 -0.0102 0">
+                        <joint name="g2p_right_joint" type="slide" axis="0 -1 0" range="0.0 0.0475" limited="true" damping="4.0"/>
+                        <geom name="g2p_link_r" type="capsule" fromto="-0.038 -0.008 0 -0.008 -0.002 0" size="0.0045" material="g2p_alloy" contype="0" conaffinity="0"/>
+                        <geom name="g2p_pad_r" type="box" pos="0 0 0" size="0.036 0.006 0.011" material="g2p_alloy" contype="0" conaffinity="0"/>
+                      </body>
+
+                      <!-- Bare 0-deg da Vinci JUNIOR 303 #4 Brush (active collision on ferrule & bristles!) -->
+                      <body name="brush_body" pos="0.164200 0 0">
+                        <geom name="brush_handle" type="cylinder" fromto="-0.090 0 0 0.028 0 0" size="0.0042" material="brush_wood" contype="0" conaffinity="0"/>
+                        <geom name="brush_ferrule" type="cylinder" fromto="0.028 0 0 0.058 0 0" size="0.0033" material="brush_ferrule"/>
+                        <geom name="brush_bristles" type="capsule" fromto="0.058 0 0 0.076000 0 0" size="0.0019" material="brush_hair"/>
+                        <site name="brush_tip" pos="0.078000 0 0" size="0.0022" rgba="1 0.15 0.15 1"/>
+                      </body>
+                    </body>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+
+  <equality>
+    <joint name="g2p_sym_couple" joint1="g2p_left_joint" joint2="g2p_right_joint" polycoef="0 1 0 0 0"/>
+  </equality>
+
+  <actuator>
+    <position name="act_j1" joint="p7_j1" kp="120" kv="12"/>
+    <position name="act_j2" joint="p7_j2" kp="120" kv="12"/>
+    <position name="act_j3" joint="p7_j3" kp="90" kv="9"/>
+    <position name="act_j4" joint="p7_j4" kp="90" kv="9"/>
+    <position name="act_j5" joint="p7_j5" kp="60" kv="6"/>
+    <position name="act_j6" joint="p7_j6" kp="45" kv="4.5"/>
+    <position name="act_j7" joint="p7_j7" kp="45" kv="4.5"/>
+    <position name="act_g2p" joint="g2p_left_joint" kp="50" kv="5"/>
+  </actuator>
+</mujoco>

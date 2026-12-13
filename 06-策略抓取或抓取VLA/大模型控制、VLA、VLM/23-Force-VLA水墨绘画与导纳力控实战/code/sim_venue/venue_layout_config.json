@@ -1,0 +1,239 @@
+{
+  "desk_board": {
+    "center": [
+      0.35,
+      0.0,
+      0.0015
+    ],
+    "size_xy": [
+      0.3,
+      0.22
+    ],
+    "thickness": 0.003
+  },
+  "bookmark": {
+    "orientation": "along_x",
+    "x_core_top": 0.258,
+    "y_mid": 0.0,
+    "yaw_deg": 0.0,
+    "core_w_mm": 54.5,
+    "core_h_mm": 173.0,
+    "outer_size_xy": [
+      0.18,
+      0.06
+    ],
+    "border_width": 0.0028,
+    "paper_top_z": 0.004,
+    "slope_dz_dx": 0.0,
+    "slope_dz_dy": 0.0,
+    "clamp_margin_bottom_mm": 15.0,
+    "hole_cy_mm": 7.0
+  },
+  "palette_2x6": {
+    "box_center_xy": [
+      0.355,
+      -0.128
+    ],
+    "box_yaw_deg": 0.0,
+    "outer_size_xyz": [
+      0.195,
+      0.073,
+      0.03
+    ],
+    "cell_inner_xy": 0.0285,
+    "wall_thickness": 0.002,
+    "base_thickness": 0.003,
+    "liquid_surface_z": 0.008,
+    "dip_z": 0.0055,
+    "cells": {
+      "lemon": {
+        "row": 0,
+        "col": 0,
+        "label": "柠檬黄",
+        "xy": [
+          0.27625,
+          -0.1445
+        ],
+        "rgba": [
+          0.95,
+          0.8,
+          0.14,
+          1.0
+        ]
+      },
+      "scarlet": {
+        "row": 0,
+        "col": 1,
+        "label": "猩红",
+        "xy": [
+          0.27625,
+          -0.1115
+        ],
+        "rgba": [
+          0.84,
+          0.15,
+          0.16,
+          1.0
+        ]
+      },
+      "sky": {
+        "row": 1,
+        "col": 0,
+        "label": "天蓝青",
+        "xy": [
+          0.30775,
+          -0.1445
+        ],
+        "rgba": [
+          0.12,
+          0.56,
+          0.84,
+          1.0
+        ]
+      },
+      "violet": {
+        "row": 1,
+        "col": 1,
+        "label": "紫群青",
+        "xy": [
+          0.30775,
+          -0.1115
+        ],
+        "rgba": [
+          0.36,
+          0.24,
+          0.72,
+          1.0
+        ]
+      },
+      "bronze": {
+        "row": 2,
+        "col": 0,
+        "label": "青铜绿",
+        "xy": [
+          0.33925,
+          -0.1445
+        ],
+        "rgba": [
+          0.22,
+          0.5,
+          0.26,
+          1.0
+        ]
+      },
+      "sepia": {
+        "row": 2,
+        "col": 1,
+        "label": "深乌贼墨",
+        "xy": [
+          0.33925,
+          -0.1115
+        ],
+        "rgba": [
+          0.14,
+          0.13,
+          0.14,
+          1.0
+        ]
+      }
+    }
+  },
+  "wash_basin": {
+    "name": "silver_wash_basin",
+    "label": "银色不锈钢洗笔盆",
+    "pos": [
+      0.345,
+      0.172,
+      0.0
+    ],
+    "radius": 0.065,
+    "height": 0.048,
+    "bottom_thickness": 0.003,
+    "water_surface_z": 0.036,
+    "swirl_z": 0.018,
+    "swirl_radius": 0.014
+  },
+  "sponge": {
+    "name": "yellow_sponge",
+    "label": "黄色吸水海绵",
+    "pos": [
+      0.32,
+      0.095,
+      0.0
+    ],
+    "size_xyz": [
+      0.065,
+      0.048,
+      0.02
+    ],
+    "surface_z": 0.024,
+    "blot_z": 0.019,
+    "blot_offsets_xy": [
+      [
+        -0.014,
+        -0.008
+      ],
+      [
+        0.0,
+        0.008
+      ],
+      [
+        0.014,
+        -0.005
+      ]
+    ]
+  },
+  "north_gate_xy": [
+    0.34,
+    0.078
+  ],
+  "z_ clearances": {
+    "z_stroke_lift": 0.02,
+    "z_high_travel": 0.068
+  },
+  "airbot_p7": {
+    "sn": "7A12CW2644000127",
+    "upper_cant_deg": 50.119,
+    "z_j2": 0.163817,
+    "dx_12": -0.000812,
+    "l_upper": 0.227066,
+    "d_perp34": 0.018367,
+    "l_forearm": 0.297404,
+    "l_67": 0.004018,
+    "l_flange": 0.062142,
+    "g2p_tcp_x": 0.109202,
+    "g2p_closed_len": 0.1642,
+    "brush_protrusion": 0.078,
+    "brush_tip_x": 0.2422,
+    "joint_limits_rad": [
+      [
+        -2.9629,
+        2.9629
+      ],
+      [
+        -2.5791,
+        0.8337
+      ],
+      [
+        -2.9629,
+        2.9629
+      ],
+      [
+        -2.4395,
+        0.1705
+      ],
+      [
+        -2.9629,
+        2.9629
+      ],
+      [
+        -0.7814,
+        0.7814
+      ],
+      [
+        -1.5668,
+        1.2177
+      ]
+    ]
+  }
+}

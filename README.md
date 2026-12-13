@@ -276,6 +276,13 @@
       <br><sub>作者演示 · 视频与进度曲线</sub> · <a href="https://rimbot.com/research/nimcritic/">观看演示</a>
     </td>
   </tr>
+  <tr>
+    <td width="33%" valign="top" align="center">
+      <a href="./06-策略抓取或抓取VLA/大模型控制、VLA、VLM/23-Force-VLA水墨绘画与导纳力控实战/assets/shenshan-study-quad-4cam.mp4"><img src="./06-策略抓取或抓取VLA/大模型控制、VLA、VLM/23-Force-VLA水墨绘画与导纳力控实战/assets/shenshan-study-quad-preview.gif" width="100%" alt="AIRBOT P7 四机位书房水墨画《深山藏古寺》仿真预览"></a>
+      <br><strong><a href="./06-策略抓取或抓取VLA/大模型控制、VLA、VLM/23-Force-VLA水墨绘画与导纳力控实战/README.md">AIRBOT P7 × Force-VLA 水墨画《深山藏古寺》</a></strong>
+      <br><sub>倾斜翘曲画板 · 四机位水墨作画</sub> · <a href="./06-策略抓取或抓取VLA/大模型控制、VLA、VLM/23-Force-VLA水墨绘画与导纳力控实战/assets/shenshan-study-quad-4cam.mp4">观看视频</a>
+    </td>
+  </tr>
 
 
 
@@ -328,6 +335,8 @@
   两段完整回合均在 AMD Ryzen AI MAX+ 395 上完成闭环推理和视频录制。查看 [AMD Physical AI 仿真基准与长程视频复现教程](./16-专题组队学习/04-AMD-ROCm策略复刻专题/README_09_AMD_Physical_AI仿真基准与长程视频复现.md)，继续学习 Every Embodied、RoboCasa365、DexJoCo、DISCOVERSE、RoboWits 和 Unitree G1 的任务协议、评估结果与多视角导出流程。
 
   ## 🔥 News & Highlights
+
+  - **[2026-12-13]** 新增 [AIRBOT P7 × Force-VLA 水墨绘画与 500 Hz 导纳力控实战](./06-策略抓取或抓取VLA/大模型控制、VLA、VLM/23-Force-VLA水墨绘画与导纳力控实战/README.md)：完整开源 7-DoF 视觉版与 14-D 力觉版 $\pi_{0.5}$ 权重（Datawhale Hugging Face）、3 点/5 点触纸 Z 平面标定、500 Hz 混合 Z 导纳源码、RealSense D435i 双相机复现指南及四机位书房《深山藏古寺》演示视频。
 
   - **[2026-11-13]** 新增 [NimCritic 与机器人过程奖励](./05-具身场景的深度和强化学习/09-NimCritic与机器人过程奖励/README.md)：配合官方视频与交互示例，理解进度预测、失败回退、奖励塑形和相关模型。
 
@@ -439,6 +448,8 @@
   <span id="sota"></span>
   ## 📽️视频教程
 
+  AIRBOT P7 × Force-VLA 水墨画《深山藏古寺》：[四机位书房演示（49s）](./06-策略抓取或抓取VLA/大模型控制、VLA、VLM/23-Force-VLA水墨绘画与导纳力控实战/assets/shenshan-study-quad-4cam.mp4) · [实时力控遥测 HUD](./06-策略抓取或抓取VLA/大模型控制、VLA、VLM/23-Force-VLA水墨绘画与导纳力控实战/assets/shenshan-route-a-force-hud.mp4) · [完整源码与权重教程](./06-策略抓取或抓取VLA/大模型控制、VLA、VLM/23-Force-VLA水墨绘画与导纳力控实战/README.md)
+
   G0.5 × 机器人弹琴：[《我爱你，中国》音乐室成片](./06-策略抓取或抓取VLA/大模型控制、VLA、VLM/20-GPT6-Astra机器人弹琴与上下文工程/assets/piano-xiaohongshu.mp4) · [钢琴移位续弹视频](./06-策略抓取或抓取VLA/大模型控制、VLA、VLM/20-GPT6-Astra机器人弹琴与上下文工程/assets/piano-relocation-performance.mp4) · [开源复现教程](./06-策略抓取或抓取VLA/大模型控制、VLA、VLM/20-GPT6-Astra机器人弹琴与上下文工程/README.md)
 
   Habitat导航基础复现： https://www.datawhale.cn/learn/content/258/6154
@@ -492,7 +503,7 @@
 | 章节                  | 关键内容                                    | 状态 |
 | :-------------------- | :------------------------------------------ | :--- |
 | **9. 具身智能benchmark和数据讲解** | [LIBERO](./09-具身智能数据及评估基准benchmark/01-libero.md)、[SimplerENV](./09-具身智能数据及评估基准benchmark/02-simplerenv.md)、[Ego2Robot 第一视角视频转机器人数据](./09-具身智能数据及评估基准benchmark/05-Ego2Robot第一视角人类视频转机器人数据/README.md)       | ✅    |
-| **10. VLA 大模型**    | [RoboAPI 云端动作模型与仿真实测](./06-策略抓取或抓取VLA/大模型控制、VLA、VLM/22-RoboAPI云端动作模型与RoboLab仿真实测/README.md)、[SmolVLA 训练和部署](./06-策略抓取或抓取VLA/大模型控制、VLA、VLM/01SmolVLA-LIBERO/01SmolVLA-libero.md)、[OpenVLA部署](./06-策略抓取或抓取VLA/大模型控制、VLA、VLM/02OpenVLA复现/02openvla复现.md)、[DiT4DiT-LIBERO 训练与评估](./06-策略抓取或抓取VLA/大模型控制、VLA、VLM/05DiT4DiT-LIBERO/01DiT4DiT-LIBERO训练与评估.md)、[RT-1 / RT-2 / RT-X 论文解读与代码分析](./06-策略抓取或抓取VLA/大模型控制、VLA、VLM/03RT系列论文解读与代码分析/01RT系列论文解读与代码分析.md)、[EventVLA 视觉证据记忆](./06-策略抓取或抓取VLA/大模型控制、VLA、VLM/06EventVLA视觉证据记忆导读/README.md)、[WALL-OSS 开源 VLA 模型](./06-策略抓取或抓取VLA/大模型控制、VLA、VLM/07WALL-OSS开源VLA模型导读/README.md)、[WALL-X 工程框架导航](./06-策略抓取或抓取VLA/大模型控制、VLA、VLM/08WALL-X开源工程框架导航/README.md)、[3DVLA 三维空间实例增强 VLA](./06-策略抓取或抓取VLA/大模型控制、VLA、VLM/09-3DVLA三维空间实例增强VLA导读/README.md)、[PhysBrain 1.0 物理常识增强 VLA](./06-策略抓取或抓取VLA/大模型控制、VLA、VLM/10-PhysBrain物理常识增强VLA导读/README.md)、[PRTS 强化学习原生 VLA](./06-策略抓取或抓取VLA/大模型控制、VLA、VLM/11-PRTS强化学习原生VLA导读/README.md)、[Galaxea G0.5 自回归 VLA](./06-策略抓取或抓取VLA/大模型控制、VLA、VLM/12-Galaxea-G0.5自回归VLA导读/README.md)、[Dexora 高自由度双臂灵巧 VLA](./06-策略抓取或抓取VLA/大模型控制、VLA、VLM/13-Dexora高自由度双臂灵巧VLA导读/README.md)、[LWD 真机机群强化学习](./06-策略抓取或抓取VLA/大模型控制、VLA、VLM/14-LWD真机机群强化学习导读/README.md)、[VisualThink-VLA 视觉证据推理](./06-策略抓取或抓取VLA/大模型控制、VLA、VLM/15-VisualThink-VLA视觉证据推理导读/README.md)、[Agentic-VLA 在线适应](./06-策略抓取或抓取VLA/大模型控制、VLA、VLM/16-Agentic-VLA在线适应导读/README.md)、[Dexbotic-RLinf 工程化 VLA 后训练](./06-策略抓取或抓取VLA/大模型控制、VLA、VLM/17-Dexbotic-RLinf工程化VLA后训练导读/README.md)、[DM0.5 高性能推理与 OpenDM](./06-策略抓取或抓取VLA/大模型控制、VLA、VLM/18-DM0.5高性能推理与OpenDM导读/README.md)、[EVA-Client 真机部署与评测](./06-策略抓取或抓取VLA/大模型控制、VLA、VLM/19-EVA-Client真机部署与评测工程导航/README.md)、[TurboVLA 轻量 VLA 精读](./06-策略抓取或抓取VLA/大模型控制、VLA、VLM/21-TurboVLA轻量视觉语言动作模型精读/README.md) 、[SmolWAM 轻量世界动作模型](./06-策略抓取或抓取VLA/大模型控制、VLA、VLM/12SmolWAM轻量世界动作模型/README.md) | ✅    |
+| **10. VLA 大模型**    | [AIRBOT P7 × Force-VLA 水墨绘画与导纳力控实战](./06-策略抓取或抓取VLA/大模型控制、VLA、VLM/23-Force-VLA水墨绘画与导纳力控实战/README.md)、[RoboAPI 云端动作模型与仿真实测](./06-策略抓取或抓取VLA/大模型控制、VLA、VLM/22-RoboAPI云端动作模型与RoboLab仿真实测/README.md)、[SmolVLA 训练和部署](./06-策略抓取或抓取VLA/大模型控制、VLA、VLM/01SmolVLA-LIBERO/01SmolVLA-libero.md)、[OpenVLA部署](./06-策略抓取或抓取VLA/大模型控制、VLA、VLM/02OpenVLA复现/02openvla复现.md)、[DiT4DiT-LIBERO 训练与评估](./06-策略抓取或抓取VLA/大模型控制、VLA、VLM/05DiT4DiT-LIBERO/01DiT4DiT-LIBERO训练与评估.md)、[RT-1 / RT-2 / RT-X 论文解读与代码分析](./06-策略抓取或抓取VLA/大模型控制、VLA、VLM/03RT系列论文解读与代码分析/01RT系列论文解读与代码分析.md)、[EventVLA 视觉证据记忆](./06-策略抓取或抓取VLA/大模型控制、VLA、VLM/06EventVLA视觉证据记忆导读/README.md)、[WALL-OSS 开源 VLA 模型](./06-策略抓取或抓取VLA/大模型控制、VLA、VLM/07WALL-OSS开源VLA模型导读/README.md)、[WALL-X 工程框架导航](./06-策略抓取或抓取VLA/大模型控制、VLA、VLM/08WALL-X开源工程框架导航/README.md)、[3DVLA 三维空间实例增强 VLA](./06-策略抓取或抓取VLA/大模型控制、VLA、VLM/09-3DVLA三维空间实例增强VLA导读/README.md)、[PhysBrain 1.0 物理常识增强 VLA](./06-策略抓取或抓取VLA/大模型控制、VLA、VLM/10-PhysBrain物理常识增强VLA导读/README.md)、[PRTS 强化学习原生 VLA](./06-策略抓取或抓取VLA/大模型控制、VLA、VLM/11-PRTS强化学习原生VLA导读/README.md)、[Galaxea G0.5 自回归 VLA](./06-策略抓取或抓取VLA/大模型控制、VLA、VLM/12-Galaxea-G0.5自回归VLA导读/README.md)、[Dexora 高自由度双臂灵巧 VLA](./06-策略抓取或抓取VLA/大模型控制、VLA、VLM/13-Dexora高自由度双臂灵巧VLA导读/README.md)、[LWD 真机机群强化学习](./06-策略抓取或抓取VLA/大模型控制、VLA、VLM/14-LWD真机机群强化学习导读/README.md)、[VisualThink-VLA 视觉证据推理](./06-策略抓取或抓取VLA/大模型控制、VLA、VLM/15-VisualThink-VLA视觉证据推理导读/README.md)、[Agentic-VLA 在线适应](./06-策略抓取或抓取VLA/大模型控制、VLA、VLM/16-Agentic-VLA在线适应导读/README.md)、[Dexbotic-RLinf 工程化 VLA 后训练](./06-策略抓取或抓取VLA/大模型控制、VLA、VLM/17-Dexbotic-RLinf工程化VLA后训练导读/README.md)、[DM0.5 高性能推理与 OpenDM](./06-策略抓取或抓取VLA/大模型控制、VLA、VLM/18-DM0.5高性能推理与OpenDM导读/README.md)、[EVA-Client 真机部署与评测](./06-策略抓取或抓取VLA/大模型控制、VLA、VLM/19-EVA-Client真机部署与评测工程导航/README.md)、[TurboVLA 轻量 VLA 精读](./06-策略抓取或抓取VLA/大模型控制、VLA、VLM/21-TurboVLA轻量视觉语言动作模型精读/README.md) 、[SmolWAM 轻量世界动作模型](./06-策略抓取或抓取VLA/大模型控制、VLA、VLM/12SmolWAM轻量世界动作模型/README.md) | ✅    |
 | **11. 具身世界模型** | [LeWM 世界模型分析解读与实验复现](./17-具身世界模型/Leworldmodel分析解读与实验复现/Leworldmodel分析解读与实验复现.md)、[RAW-Dream 任务无关世界模型强化 VLA 导读](./17-具身世界模型/RAW-Dream任务无关世界模型强化VLA/README.md)、[WoG 条件空间世界模型导读](./17-具身世界模型/WoG条件空间世界模型导读/README.md)、[WALL-WM 事件级世界动作模型](./17-具身世界模型/WALL-WM事件级世界动作模型导读/README.md)、[RoboDream 可组合世界模型数据合成导读](./17-具身世界模型/RoboDream可组合世界模型数据合成导读/README.md)、[Gamma-World 多智能体世界模型](./17-具身世界模型/Gamma-World多智能体世界模型导读/README.md)、[BWM 动作条件世界模型](./17-具身世界模型/BWM动作条件世界模型导读/README.md)、[τ0-WM 统一视频-动作世界模型](./17-具身世界模型/tau0-WM统一视频动作世界模型导读/README.md)、[GE-Sim 2.0 闭环视频世界模拟器](./17-具身世界模型/GE-Sim-V2闭环视频世界模拟器导读/README.md)、[SmolWAM 轻量世界动作模型](./06-策略抓取或抓取VLA/大模型控制、VLA、VLM/12SmolWAM轻量世界动作模型/README.md) | ✅    |
 | **12. 导航与主动感知**    | [VLN概念基础](./08-具身导航及VLN/03前沿VLN复现/01VLNCE/02ETPNav代码复现.md)、[ETPNav](./08-具身导航及VLN/03前沿VLN复现/01VLNCE/02ETPNav代码复现.md)、[NBS 主动感知路径规划](./08-具身导航及VLN/03前沿VLN复现/03-主动感知NBS导读/README.md)  | ✅    |
 | **13. 综合项目复现** | [无人机多模态LLM导航](./13-其他前沿项目复现/无人机大模型+Groundingdino实践/无人机多模态大模型.md)| ✅    |

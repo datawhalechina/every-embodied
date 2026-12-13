@@ -1,0 +1,182 @@
+{
+  "architecture": "Route A: Hierarchical Hybrid Force-VLA (Layer-1 7417-Stroke Force Plan + Layer-2 pi05_force_v1 Tool Verification + Layer-3a 3-Pt F/T Z-Calib + Layer-3b 500 Hz Hybrid Z-Admittance)",
+  "painting_title": "深山藏古寺",
+  "canvas_size_mm": [
+    300.0,
+    225.0
+  ],
+  "unseen_perturbation": {
+    "dz0_mm": 2.4,
+    "slope_x": 0.008,
+    "slope_y": -0.006,
+    "local_warp_amp_mm": 0.45,
+    "dx_pal_mm": 6.0,
+    "dy_pal_mm": -5.0
+  },
+  "layer2_pi05_verification": {
+    "checkpoint": "/data/Data14TB2/ddc_painting_vla_force/runs/pi05_force_v1/checkpoints/004000/pretrained_model",
+    "task": "skill_b2_dip",
+    "prompt": "dip brush into black ink well",
+    "palette_perturbation_mm": [
+      6.0,
+      -5.0
+    ],
+    "success": true,
+    "dip_min_xy_mm": 0.08,
+    "dip_min_z_mm": 5.06,
+    "end_lift_z_mm": 72.91,
+    "vessel_collisions": 0,
+    "mean_infer_ms": 32.88,
+    "wall_s": 66.24
+  },
+  "layer3a_z_calibration": {
+    "z0_cal_mm": 6.709,
+    "recovered_dz0_mm": 2.709,
+    "gt_dz0_mm": 2.4,
+    "ax_cal": 0.00801,
+    "gt_slope_x": 0.008,
+    "ay_cal": -0.006,
+    "gt_slope_y": -0.006,
+    "plane_rms_mm": 0.309,
+    "probes": [
+      {
+        "idx": 1,
+        "canvas_mm": [
+          35.0,
+          35.0
+        ],
+        "world_xy": [
+          0.22506,
+          0.11253
+        ],
+        "fz_trigger_N": 0.0865,
+        "elastic_comp_mm": 0.665,
+        "z_est_mm": 5.317,
+        "z_gt_mm": 5.392,
+        "err_mm": -0.075
+      },
+      {
+        "idx": 2,
+        "canvas_mm": [
+          265.0,
+          35.0
+        ],
+        "world_xy": [
+          0.45504,
+          0.11251
+        ],
+        "fz_trigger_N": 0.0863,
+        "elastic_comp_mm": 0.664,
+        "z_est_mm": 7.142,
+        "z_gt_mm": 7.232,
+        "err_mm": -0.09
+      },
+      {
+        "idx": 3,
+        "canvas_mm": [
+          265.0,
+          190.0
+        ],
+        "world_xy": [
+          0.45504,
+          -0.04251
+        ],
+        "fz_trigger_N": 0.0963,
+        "elastic_comp_mm": 0.735,
+        "z_est_mm": 8.089,
+        "z_gt_mm": 8.162,
+        "err_mm": -0.073
+      },
+      {
+        "idx": 4,
+        "canvas_mm": [
+          35.0,
+          190.0
+        ],
+        "world_xy": [
+          0.22508,
+          -0.04252
+        ],
+        "fz_trigger_N": 0.0895,
+        "elastic_comp_mm": 0.687,
+        "z_est_mm": 6.23,
+        "z_gt_mm": 6.323,
+        "err_mm": -0.093
+      },
+      {
+        "idx": 5,
+        "canvas_mm": [
+          150.0,
+          112.5
+        ],
+        "world_xy": [
+          0.34006,
+          0.03501
+        ],
+        "fz_trigger_N": 0.1019,
+        "elastic_comp_mm": 0.774,
+        "z_est_mm": 6.77,
+        "z_gt_mm": 6.85,
+        "err_mm": -0.081
+      }
+    ]
+  },
+  "layer3b_force_and_quality": {
+    "total_strokes": 7417,
+    "total_physics_steps": 545944,
+    "sim_duration_s": 1091.89,
+    "palette_dips": 16,
+    "wash_cycles": 12,
+    "blot_cycles": 12,
+    "mean_xy_err_mm": 0.788,
+    "precision_mean_xy_err_mm": 0.571,
+    "mean_contact_fz_N": 0.269,
+    "mean_fz_tracking_err_N": 0.1377,
+    "max_paint_fz_N": 0.985,
+    "max_abs_dz_adm_mm": 4.5,
+    "over_press_steps": 0,
+    "air_ink_events": 0,
+    "max_wave_mm": 2.694,
+    "max_sponge_dent_mm": 3.1,
+    "final_psnr_db": 20.75,
+    "final_ssim": 0.5177
+  },
+  "video_spec": {
+    "num_frames": 413,
+    "fps": 20,
+    "duration_s": 20.65,
+    "milestones": [
+      {
+        "name": "1_z_plane_3pt_calib",
+        "frame": 24,
+        "phase": "L3a_z_calib:5-Point F/T Probe 3/5 TRIGGERED Fz=0.10N",
+        "stroke_idx": 0
+      },
+      {
+        "name": "2_wash_celadon_force",
+        "frame": 91,
+        "phase": "paint_L1_burnt_ochre:Layer 1: Warm Ochre Cliff Wash (赭石渲染)",
+        "stroke_idx": 1320
+      },
+      {
+        "name": "3_vortex_ink_wash",
+        "frame": 96,
+        "phase": "wash_vortex:Layer 2: Ochre Rock Facets (赭石岩面)",
+        "stroke_idx": 1471
+      },
+      {
+        "name": "4_temple_pine_calligraphy_force",
+        "frame": 340,
+        "phase": "paint_L4_deep_sumi_ink:Layer 4: Deep-Ink Pine, Temple, Pagoda & Calligraphy (焦墨精勾与题款)",
+        "stroke_idx": 6760
+      },
+      {
+        "name": "5_final_masterpiece_route_a",
+        "frame": 412,
+        "phase": "admire_final_masterpiece",
+        "stroke_idx": 7417
+      }
+    ]
+  },
+  "wall_time_s": 139.96
+}

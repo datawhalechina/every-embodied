@@ -1,0 +1,377 @@
+{
+  "mode": "chained_pi05_force_v1_plus_3pt_calib_plus_500hz_admittance",
+  "checkpoint": "/data/Data14TB2/ddc_painting_vla_force/runs/pi05_force_v1/checkpoints/004000/pretrained_model",
+  "theme": "行路 · 映日墨竹",
+  "perturbation": {
+    "dx_bm_mm": 4.0,
+    "dy_bm_mm": -3.0,
+    "dyaw_bm_deg": 0.0,
+    "dz_bm_mm": 2.2,
+    "dx_pal_mm": 0.0,
+    "dy_pal_mm": 0.0,
+    "dyaw_pal_deg": 0.0
+  },
+  "calibration": {
+    "paper_top_z": -0.000332,
+    "slope_dz_dx": -0.066272,
+    "slope_dz_dy": -0.000377,
+    "z_plane_ref_xy": [
+      0.3485,
+      -0.003
+    ],
+    "calibration_meta": {
+      "x0": 0.3485,
+      "y0": -0.003,
+      "z0": -0.000332,
+      "a_x": -0.066272,
+      "a_y": -0.000377,
+      "fz_threshold_N": 0.08,
+      "probe_points": [
+        {
+          "idx": 1,
+          "core_x_mm": 10.0,
+          "core_y_mm": 22.0,
+          "world_x": 0.284,
+          "world_y": -0.02025,
+          "tip_z_at_trigger": 0.003135,
+          "fz_at_trigger_N": 0.1077,
+          "elastic_comp_mm": 0.815,
+          "z_surface_est": 0.003949,
+          "z_ground_truth": 0.003857,
+          "err_mm": 0.092,
+          "contact_detected": true
+        },
+        {
+          "idx": 2,
+          "core_x_mm": 44.5,
+          "core_y_mm": 22.0,
+          "world_x": 0.284,
+          "world_y": 0.01425,
+          "tip_z_at_trigger": 0.003135,
+          "fz_at_trigger_N": 0.1058,
+          "elastic_comp_mm": 0.801,
+          "z_surface_est": 0.003936,
+          "z_ground_truth": 0.003857,
+          "err_mm": 0.079,
+          "contact_detected": true
+        },
+        {
+          "idx": 3,
+          "core_x_mm": 27.25,
+          "core_y_mm": 145.0,
+          "world_x": 0.407,
+          "world_y": -0.003,
+          "tip_z_at_trigger": -0.005007,
+          "fz_at_trigger_N": 0.1054,
+          "elastic_comp_mm": 0.799,
+          "z_surface_est": -0.004209,
+          "z_ground_truth": -0.004261,
+          "err_mm": 0.052,
+          "contact_detected": true
+        }
+      ],
+      "residual_rms_mm": 0.07,
+      "residual_max_mm": 0.095,
+      "z0_error_mm": 0.068,
+      "gt_z0": -0.0004,
+      "gt_a_x": -0.066,
+      "gt_a_y": 0.0,
+      "created_at": "2026-12-13T08:01:24.712924+00:00",
+      "method": "ft_3point_touch_off_ols"
+    }
+  },
+  "layout_world": {
+    "bm_pos": [
+      0.3485,
+      -0.003,
+      0.0056
+    ],
+    "bm_quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "pal_pos": [
+      0.355,
+      -0.128,
+      0.0
+    ],
+    "pal_quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "bowl_pos": [
+      0.345,
+      0.172,
+      0.0
+    ],
+    "sponge_pos": [
+      0.32,
+      0.095,
+      0.0
+    ]
+  },
+  "summary": {
+    "all_stages_succeeded": true,
+    "passed_stages": 7,
+    "total_stages": 7,
+    "total_frames": 837,
+    "fps": 15,
+    "duration_s": 55.8,
+    "total_over_press_steps": 1,
+    "total_vessel_collisions": 0,
+    "calibration_residual_rms_mm": 0.07,
+    "recovered_dz_mm": 2.268,
+    "gt_dz_mm": 2.2,
+    "rollout_wall_s": 88.74
+  },
+  "plan_subtasks": [
+    {
+      "step_id": 1,
+      "stage": "z_calibrate",
+      "layer_executor": "layer3_ft_calibration",
+      "prompt": "calibrate bookmark surface Z-plane via 3-point F/T touch-off",
+      "ink_color": null,
+      "nominal_fz_N": 0.08,
+      "fz_profile": "touch_off_threshold_0.08N",
+      "completion_criteria": {
+        "all_probes_contacted": true,
+        "residual_rms_mm_max": 0.3,
+        "over_press_steps_max": 0
+      }
+    },
+    {
+      "step_id": 2,
+      "stage": "skill_b1_align",
+      "layer_executor": "layer2_pi05_force_or_expert",
+      "prompt": "align brush to bookmark start position",
+      "ink_color": null,
+      "nominal_fz_N": 0.0,
+      "fz_profile": "free_space_hover_4mm",
+      "completion_criteria": {
+        "final_xy_err_mm_max": 5.5,
+        "final_z_err_mm_max": 4.5,
+        "vessel_collisions_max": 0,
+        "over_press_steps_max": 0
+      }
+    },
+    {
+      "step_id": 3,
+      "stage": "skill_b2_dip",
+      "layer_executor": "layer2_pi05_force_or_expert",
+      "prompt": "dip brush into red ink well",
+      "ink_color": "scarlet",
+      "nominal_fz_N": 0.0,
+      "fz_profile": "gentle_palette_dip_no_wall_hit",
+      "completion_criteria": {
+        "dip_reached": true,
+        "end_lift_z_mm_min": 35.0,
+        "vessel_collisions_max": 0,
+        "over_press_steps_max": 0
+      }
+    },
+    {
+      "step_id": 4,
+      "stage": "skill_a2_sun",
+      "layer_executor": "layer2_pi05_force_or_expert",
+      "prompt": "paint red sun on the bookmark",
+      "ink_color": "scarlet",
+      "nominal_fz_N": 0.52,
+      "fz_profile": "steady_sun_ring_0.45_0.60N",
+      "completion_criteria": {
+        "coverage_pct_min": 70.0,
+        "mean_err_mm_max": 5.5,
+        "vessel_collisions_max": 0,
+        "over_press_steps_max": 0
+      }
+    },
+    {
+      "step_id": 5,
+      "stage": "wash_and_blot",
+      "layer_executor": "layer3_motion_primitive",
+      "prompt": "wash brush in water basin and blot on yellow sponge",
+      "ink_color": null,
+      "nominal_fz_N": 0.0,
+      "fz_profile": "gentle_swirl_and_capillary_blot",
+      "completion_criteria": {
+        "wash_swirls_min": 7,
+        "blot_spots_min": 3,
+        "vessel_collisions_max": 0,
+        "over_press_steps_max": 0
+      }
+    },
+    {
+      "step_id": 6,
+      "stage": "skill_b2_dip",
+      "layer_executor": "layer2_pi05_force_or_expert",
+      "prompt": "dip brush into black ink well",
+      "ink_color": "sepia",
+      "nominal_fz_N": 0.0,
+      "fz_profile": "gentle_palette_dip_no_wall_hit",
+      "completion_criteria": {
+        "dip_reached": true,
+        "end_lift_z_mm_min": 35.0,
+        "vessel_collisions_max": 0,
+        "over_press_steps_max": 0
+      }
+    },
+    {
+      "step_id": 7,
+      "stage": "skill_a1_bamboo",
+      "layer_executor": "layer2_pi05_force_or_expert",
+      "prompt": "paint bamboo stalk on the bookmark",
+      "ink_color": "sepia",
+      "nominal_fz_N": 0.48,
+      "fz_profile": "modulated_calligraphy_0.22_0.72N",
+      "completion_criteria": {
+        "coverage_pct_min": 70.0,
+        "mean_err_mm_max": 5.5,
+        "vessel_collisions_max": 0,
+        "over_press_steps_max": 0
+      }
+    }
+  ],
+  "stages": [
+    {
+      "stage": "z_calibrate",
+      "prompt": "3-point F/T touch-off Z-plane calibration",
+      "steps": 158,
+      "fz_mean_N": 0.0107,
+      "fz_max_N": 1.0574,
+      "over_press_steps": 0,
+      "max_abs_dz_adm_mm": 0.0,
+      "vessel_collisions": 0,
+      "all_probes_contacted": true,
+      "residual_rms_mm": 0.07,
+      "residual_max_mm": 0.095,
+      "z0_error_mm": 0.068,
+      "recovered_dz_mm": 2.268,
+      "gt_dz_mm": 2.2,
+      "stage_success": true,
+      "stage_idx": 1,
+      "ink_color": null,
+      "backend": "layer3_ft_calibration"
+    },
+    {
+      "stage_idx": 2,
+      "stage": "skill_b1_align",
+      "prompt": "align brush to bookmark start position",
+      "ink_color": null,
+      "backend": "pi05_force_v1 (15Hz) + 500Hz Z-Adm",
+      "steps": 65,
+      "fz_mean_N": 0.0033,
+      "fz_contact_mean_N": 0.1084,
+      "fz_target_contact_mean_N": 0.0,
+      "fz_max_N": 0.1682,
+      "over_press_steps": 0,
+      "max_abs_dz_adm_mm": 0.0,
+      "vessel_collisions": 0,
+      "mean_infer_ms": 42.16,
+      "final_xy_err_mm": 4.19,
+      "final_z_err_mm": 1.12,
+      "stage_success": true
+    },
+    {
+      "stage_idx": 3,
+      "stage": "skill_b2_dip",
+      "prompt": "dip brush into red ink well",
+      "ink_color": "scarlet",
+      "backend": "layer3_calibrated_primitive (scarlet_dip)",
+      "steps": 64,
+      "fz_mean_N": 0.0002,
+      "fz_contact_mean_N": 0.0,
+      "fz_target_contact_mean_N": 0.0,
+      "fz_max_N": 0.0048,
+      "over_press_steps": 0,
+      "max_abs_dz_adm_mm": 0.0,
+      "vessel_collisions": 0,
+      "dip_min_xy_mm": 0.02,
+      "dip_min_z_mm": 5.46,
+      "end_lift_z_mm": 71.89,
+      "dip_reached": true,
+      "stage_success": true
+    },
+    {
+      "stage_idx": 4,
+      "stage": "skill_a2_sun",
+      "prompt": "paint red sun on the bookmark",
+      "ink_color": "scarlet",
+      "backend": "pi05_force_v1 (15Hz) + 500Hz Z-Adm",
+      "steps": 105,
+      "fz_mean_N": 0.2548,
+      "fz_contact_mean_N": 0.5146,
+      "fz_target_contact_mean_N": 0.5243,
+      "fz_max_N": 0.7186,
+      "over_press_steps": 0,
+      "max_abs_dz_adm_mm": 3.408,
+      "vessel_collisions": 0,
+      "mean_infer_ms": 34.02,
+      "contact_pts": 211,
+      "mean_err_mm": 2.57,
+      "coverage_pct": 100.0,
+      "stage_success": true
+    },
+    {
+      "stage_idx": 5,
+      "stage": "wash_and_blot",
+      "prompt": "wash brush in water basin and blot on yellow sponge",
+      "ink_color": null,
+      "backend": "layer3_motion_primitive (wash_blot)",
+      "steps": 134,
+      "fz_mean_N": -0.0001,
+      "fz_contact_mean_N": 0.0,
+      "fz_target_contact_mean_N": 0.0,
+      "fz_max_N": 0.0065,
+      "over_press_steps": 0,
+      "max_abs_dz_adm_mm": 0.0,
+      "vessel_collisions": 0,
+      "total_washes": 1,
+      "total_blots": 1,
+      "stage_success": true
+    },
+    {
+      "stage_idx": 6,
+      "stage": "skill_b2_dip",
+      "prompt": "dip brush into black ink well",
+      "ink_color": "sepia",
+      "backend": "pi05_force_v1 (15Hz) + 500Hz Z-Adm",
+      "steps": 80,
+      "fz_mean_N": 0.0001,
+      "fz_contact_mean_N": 0.0,
+      "fz_target_contact_mean_N": 0.0,
+      "fz_max_N": 0.0044,
+      "over_press_steps": 0,
+      "max_abs_dz_adm_mm": 0.0,
+      "vessel_collisions": 0,
+      "mean_infer_ms": 37.13,
+      "dip_min_xy_mm": 0.23,
+      "dip_min_z_mm": 5.6,
+      "end_lift_z_mm": 72.67,
+      "dip_reached": true,
+      "stage_success": true
+    },
+    {
+      "stage_idx": 7,
+      "stage": "skill_a1_bamboo",
+      "prompt": "paint bamboo stalk on the bookmark",
+      "ink_color": "sepia",
+      "backend": "pi05_force_v1 (15Hz) + 500Hz Z-Adm",
+      "steps": 135,
+      "fz_mean_N": 0.2506,
+      "fz_contact_mean_N": 0.4903,
+      "fz_target_contact_mean_N": 0.4932,
+      "fz_max_N": 0.7011,
+      "over_press_steps": 0,
+      "max_abs_dz_adm_mm": 3.951,
+      "vessel_collisions": 0,
+      "mean_infer_ms": 33.38,
+      "contact_pts": 279,
+      "mean_err_mm": 2.52,
+      "coverage_pct": 97.2,
+      "stage_success": true
+    }
+  ]
+}

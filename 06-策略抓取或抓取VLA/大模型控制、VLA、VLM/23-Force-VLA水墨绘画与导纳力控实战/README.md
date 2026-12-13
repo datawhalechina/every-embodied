@@ -1,0 +1,208 @@
+# AIRBOT P7 × Force-VLA：水墨绘画、$\pi_{0.5}$ 力觉策略与 500 Hz 导纳控制实战
+
+让七轴机械臂在**未知垫高、双轴倾斜且局部翘曲的生宣画板**上完成整幅水墨作品：先由 $\pi_{0.5}$ 力觉策略完成视觉闭环蘸墨与技能执行，再由六维力传感 3 点/5 点触纸标定还原纸面倾斜平面，最后以 500 Hz 混合 Z 轴导纳内环全程吸收残余翘曲，实现零过压（`over_press = 0`）与零空中落墨（`air_ink = 0`）。
+
+本节完整收录 **「心境书签」与路线 A 大幅山水《深山藏古寺》** 的推理服务、力控标定、500 Hz 导纳仿真、Isaac Sim 5.1 RTX 书房渲染源码与定量验收报告；全部微调权重与 1080p 原片托管在 Datawhale Hugging Face，上游交互展台与 Web 体验源码同步维护于 [`Ethan-Chen-plus/ddc2026-mindscape-bookmark`](https://github.com/Ethan-Chen-plus/ddc2026-mindscape-bookmark)。
+
+- **🤗 模型权重与 1080p 完整演示视频（Datawhale Hugging Face）**：<https://huggingface.co/Datawhale/mindscape-bookmark-force-vla>
+- **上游展台交互与 GitHub Pages 线上体验**：<https://github.com/Ethan-Chen-plus/ddc2026-mindscape-bookmark>
+
+---
+
+## 一、演示视频与核心效果
+
+| 路线 A《深山藏古寺》四机位书房（明亮日光 · 49 s） | 路线 A 实时力控遥测 HUD（`Fz` + `dz_adm` · 49 s） |
+| :---: | :---: |
+| [![路线 A《深山藏古寺》四机位书房演示](assets/shenshan-study-quad-poster.jpg)](assets/shenshan-study-quad-4cam.mp4) | [![路线 A 实时力控遥测 HUD 演示](assets/shenshan-route-a-hud-poster.jpg)](assets/shenshan-route-a-force-hud.mp4) |
+| 300×225 mm · 7,417 笔 · 四机位同步（720p 预览） | 5 点触纸标定 + 500 Hz Z 导纳波形同步（720p 预览） |
+
+| 三层串联 Force-VLA 书签闭环（`7/7` 阶段全通 · 28 s） |
+| :---: |
+| [![三层串联 Force-VLA 书签实时力控 HUD](assets/bookmark-3layer-hud-poster.jpg)](assets/bookmark-3layer-force-hud.mp4) |
+| 未知桌面偏移 `(+4.0, -3.0, +2.2) mm` 下串联运行 `pi05_force_v1`、3 点 Z 标定与 500 Hz 导纳 |
+
+> **点击上方任意封面可播放仓库内 720p 演示视频**；如需 **1080p 无损高清原片**，可前往 [Datawhale Hugging Face `videos/` 目录](https://huggingface.co/Datawhale/mindscape-bookmark-force-vla/tree/main/videos) 或 [GitHub Release `v2.0-force-vla`](https://github.com/Ethan-Chen-plus/ddc2026-mindscape-bookmark/releases/tag/v2.0-force-vla)。上述三段视频均为工作站 GPU 上的 **MuJoCo 500 Hz 物理仿真 + Isaac Sim 5.1 RTX 路径追踪渲染**（原厂 `AirBot_P7_URDF_V5` + G2P 夹爪 + 10-DOF 柔性毛笔 + 112×112 浅水波洗笔 + 双层粘弹性海绵）。
+
+### 你可以在视频中观察到的物理与控制细节
+
+1. **真实物理接触与柔体交互**：毛笔只有在笔毫真正压到生宣画板时才落墨（`air_ink_events = 0`）；洗笔盆内呈现真实 3D 浅水波与墨汁涡旋扩散（最大波幅 `2.69 mm`）；黄色吸水海绵记录粘弹性压痕（`3.10 mm`）与毛细染墨。
+2. **倾斜翘曲画板上的零过压作画**：路线 A 中画板底部垫有可见的倾斜楔块（未知抬升 `dz0 = +2.40 mm`、双轴倾角 `slope_x = +0.008, slope_y = -0.006`、叠加 `±0.45 mm` 局部翘曲，最高抬升超 `4 mm`）。系统先以 5 点触纸力标定恢复倾斜平面，再由 500 Hz 导纳内环全程实时调整 `dz_adm`，7,417 笔全程 `max Fz = 0.985 N`（低于 `1.20 N` 过压红线，`over_press = 0`）。
+
+---
+
+## 二、为什么需要三层 Force-VLA：$\pi_{0.5}$ 策略与 500 Hz 导纳力控的分工
+
+在柔性毛笔水墨任务里，纯视觉位置策略（如 15 Hz $\pi_{0.5}$）和底层高频力控（500 Hz Z 轴导纳）解决的是两类完全不同的不确定性：
+
+```text
+Layer 1: 任务/笔划规划器（书签主题规划 / 7,417 笔分色压感规划）
+   │  下发当前技能指令、目标颜色与名义目标法向力 Fz_target(t)
+   ▼
+Layer 2: 15 Hz 力觉感知 π0.5 VLA（pi05_force_v1）
+   │  输入：双路 RGB (224×224) + 14-D 状态 [j1..j7, fx..tz, contact_flag] + 语言指令
+   │  输出：8-D 动作 [q_target(7), fz_target(1)] —— 负责“看清移位目标 + 决定怎么运笔/用多大笔力”
+   ▼
+Layer 3a: 3 点 / 5 点六维力传感触纸 Z 平面标定（z_plane_calibration.py）
+   │  低速竖直轻触画板角点与中心（触发阈值 Fz >= 0.08 N），补偿笔毫弹性弯曲，拟合倾斜平面 z_nom(x, y)
+   ▼
+Layer 3b: 500 Hz 混合 Z 轴导纳内环（painting_vla_force_env.py / run_route_a_shenshan_force_vla.py）
+   │  每 2 ms 按 dz_adm += (dt / d_eff) * (fz_meas - fz_target - K_z * dz_adm) 柔顺微调 Z 轴
+   ▼
+AIRBOT P7 七轴关节伺服（1:1 真实运动学，FK 误差 < 0.54 mm）
+```
+
+| 对比维度 | Layer 2：$\pi_{0.5}$ 策略（`pi05_force_v1`） | Layer 3：Z 平面标定 + 500 Hz 混合 Z 导纳 |
+| :--- | :--- | :--- |
+| **控制频率** | ~15 Hz（端到端单步 GPU 推理 `13–33 ms`） | **500 Hz**（`dt = 2 ms` 硬实时物理环） |
+| **核心感知** | 双目纯 RGB（`top` + `wrist`）+ 14-D 本体与六维力状态 + 语言指令 | 六维力/力矩传感器法向力 `Fz` |
+| **擅长解决的问题** | 颜料盒/书签 **XY 平面视觉移位**（如 `(+6, -5) mm` 盲寻墨格）、多技能语义切换、动态规划目标压感 `fz_target` | 未知 **Z 向桌面垫高、双轴倾角、局部纸面翘曲**，防止笔杆砸纸过压或悬空漏墨 |
+| **组合方式（路线 A）** | 用真实 `pi05_force_v1` 处理移位墨盒视觉闭环蘸墨与书签交互技能 | 用 5 点力标定 + 500 Hz 导纳无缝承接 7,417 笔大幅水墨执行 |
+
+---
+
+## 三、已验证的定量结果汇总
+
+所有指标均由本节配套脚本与报告文件实际记录（见 `code/isaac_force_vla/chained_force_vla_report.json` 与 `code/route_a_large_landscape/route_a_report.json`）：
+
+| 实验链路 | 测试扰动 / 规模 | 关键验收指标 | 运行环境口径 |
+| :--- | :--- | :--- | :--- |
+| **7-DoF 视觉版 `pi05_ab_v2_full`** | 书签与颜料盒未见随机扰动（399 轨迹 / 8,000 步微调） | 未见扰动闭环成功率 **`40.0% → 100.0%`**，单步推理 `13.2–15.5 ms` | 工作站 GPU + MuJoCo 闭环；RDK S600 端云实测 `3.3–3.6 Hz` |
+| **三层串联 Force-VLA 书签** | 未见偏移 `dx=+4.0, dy=-3.0, dz=+2.2 mm` | **`7/7` 阶段全 `[OK]`**；3 点标定恢复 `+2.268 mm`（RMS `0.070 mm`）；`b2_dip` XY 误差 `0.23 mm`；红日覆盖 `100.0%`、墨竹 `97.2%`；`over_press = 0`、`col = 0` | 工作站 GPU 实跑 `pi05_force_v1` + MuJoCo 500 Hz + Isaac Sim 5.1 RTX |
+| **路线 A 大幅《深山藏古寺》** | 墨盒偏移 `(+6, -5) mm` + 画板未知垫高 `+2.40 mm` + 倾斜 `(+0.008, -0.006)` + 翘曲 `±0.45 mm`；`300×225 mm`、`7,417` 笔 | L2 `pi05_force_v1` 视觉蘸墨 **`PASS`（`0.08 mm` 误差、`0` 碰撞、`32.9 ms/step`）**；L3a 5 点标定恢复 `ax=+0.00801, ay=-0.00600`；L3b 545,944 物理步 **`over_press = 0`**、`max Fz = 0.985 N`、`air_ink = 0`、精细层 XY 误差 `0.571 mm`、成画 `PSNR = 20.75 dB / SSIM = 0.5177` | 工作站 GPU 实跑 `pi05_force_v1` + MuJoCo 500 Hz + Isaac Sim 5.1 RTX |
+
+---
+
+## 四、代码结构与模型权重下载
+
+本节 `code/` 目录收录了全部完整源码（约 `580 KB`，可直接运行与二次开发）：
+
+```text
+23-Force-VLA水墨绘画与导纳力控实战/
+├── README.md                                  # 本教程说明
+├── assets/                                    # 预览 GIF、720p 演示视频与高清封面图
+└── code/
+    ├── README.md                              # 接口与双相机配置速查
+    ├── pi05_visual/                           # 7-DoF 双目纯 RGB π0.5 推理服务、采集与评测
+    │   ├── pi05_policy_server.py
+    │   ├── painting_vla_env.py
+    │   ├── eval_pi05_mujoco.py
+    │   ├── collect_ab_dataset.py
+    │   └── run_train_pi05_v2_full.sh
+    ├── force_vla/                             # 14-D Force-VLA 推理服务、3 点 Z 标定与 500 Hz 导纳闭环
+    │   ├── pi05_force_policy_server.py
+    │   ├── painting_vla_force_env.py
+    │   ├── z_plane_calibration.py
+    │   ├── llm_bookmark_planner.py
+    │   ├── full_bookmark_orchestrator.py
+    │   ├── collect_force_dataset.py
+    │   ├── eval_force_vs_baseline.py
+    │   └── run_train_pi05_force.sh
+    ├── isaac_force_vla/                       # 三层串联 Force-VLA 书签 7/7 闭环与 Isaac Sim 渲染
+    │   ├── run_chained_force_vla_rollout.py
+    │   ├── render_force_vla_study_isaac.py
+    │   └── chained_force_vla_report.json
+    ├── route_a_large_landscape/               # 路线 A《深山藏古寺》7,417 笔混合 Force-VLA 与明亮书房渲染
+    │   ├── run_route_a_shenshan_force_vla.py
+    │   ├── render_route_a_study_isaac.py
+    │   └── route_a_report.json
+    └── sim_venue/                             # AIRBOT P7 + G2P 1:1 运动学与展台布局配置
+        ├── p7_venue_engine.py
+        ├── build_p7_venue_scene.py
+        ├── venue_layout_config.json
+        └── airbot_p7_venue_scene.xml
+```
+
+### 1. 从 Datawhale Hugging Face 下载微调权重
+
+两个 `lerobot` $\pi_{0.5}$ 检查点（`pi05_ab_v2_full` 与 `pi05_force_v1`，各 `8.8 GB`）均公开托管在 `Datawhale/mindscape-bookmark-force-vla`：
+
+```bash
+pip install -U huggingface_hub
+
+# 按需拉取 7-DoF 视觉版或 14-D 力觉版权重
+huggingface-cli download Datawhale/mindscape-bookmark-force-vla \
+  --include "pi05_ab_v2_full/*" "pi05_force_v1/*" \
+  --local-dir ./checkpoints
+```
+
+### 2. 零显存快速验证三层力控闭环（CPU MuJoCo）
+
+无需 GPU 权重，先用确定性力控专家模式验证 3 点 Z 平面标定与 500 Hz 导纳内环（`code/force_vla/full_bookmark_orchestrator.py`）：
+
+```bash
+cd "06-策略抓取或抓取VLA/大模型控制、VLA、VLM/23-Force-VLA水墨绘画与导纳力控实战"
+
+CUDA_VISIBLE_DEVICES="" MUJOCO_GL=osmesa \
+python code/force_vla/full_bookmark_orchestrator.py \
+  --mode expert_force \
+  --dz-bm-mm 2.2 --dx-bm-mm 4.0 --dy-bm-mm -3.0
+```
+
+运行后会输出每阶段标定与力控误差报告，确认未知抬升 `+2.2 mm` 下 3 点标定与 500 Hz Z 导纳零过压通过。
+
+### 3. 启动 $\pi_{0.5}$ 推理服务（视觉版 / 力控版）
+
+环境需安装支持 `PI05Policy` 的 `lerobot` + PyTorch CUDA（如 `every-embodied` 中的 $\pi_{0.5}$ 环境）：
+
+```bash
+# 7-DoF 双目纯 RGB 版 π0.5 HTTP 服务（默认端口 18080）
+python code/pi05_visual/pi05_policy_server.py \
+  --checkpoint ./checkpoints/pi05_ab_v2_full \
+  --port 18080
+
+# 或启动 14-D 力觉感知版 π0.5 HTTP 服务（默认端口 18081）
+python code/force_vla/pi05_force_policy_server.py \
+  --checkpoint ./checkpoints/pi05_force_v1 \
+  --port 18081
+```
+
+在 Python 中直接加载推理：
+
+```python
+from lerobot.policies.pi05.modeling_pi05 import PI05Policy
+from lerobot.policies.factory import make_pre_post_processors
+
+REPO_ID = "Datawhale/mindscape-bookmark-force-vla"
+SUBFOLDER = "pi05_force_v1"  # 或 "pi05_ab_v2_full"
+
+policy = PI05Policy.from_pretrained(REPO_ID, subfolder=SUBFOLDER).to("cuda").eval()
+preprocess, postprocess = make_pre_post_processors(
+    policy.config,
+    pretrained_path=REPO_ID,
+    preprocessor_overrides={"subfolder": SUBFOLDER},
+    postprocessor_overrides={"subfolder": SUBFOLDER},
+)
+```
+
+支持的 4 条标准语言技能提示词（与训练集完全一致）：
+
+```text
+align brush to bookmark start position
+dip brush into black ink well
+paint red sun on the bookmark
+paint bamboo stalk on the bookmark
+```
+
+> **提示**：`code/isaac_force_vla/` 与 `code/route_a_large_landscape/` 中的脚本保留了工作站本地默认路径常量（如原厂 `AirBot_P7_URDF_V5` STL 网格与 ArtVIP 中式书房 USD 场景路径），在其它机器复现渲染时请通过对应 CLI 参数（`--checkpoint`、`--xml`、`--out-dir`）指向本地资产路径。
+
+---
+
+## 五、真机双相机选型与 RealSense D435i 替代复现指南
+
+很多合作团队手头配备的是两台 **Intel RealSense D435i**，而非展台原用的 **Orbbec Gemini 336L**。这里给出可直接落地的对齐参数：
+
+1. **原 $\pi_{0.5}$ 策略不使用深度图**：`pi05_ab_v2_full` 与 `pi05_force_v1` 推理输入均为两路 **纯 RGB（`3×224×224`）**，不读取深度通道；纸面高度与倾角补偿由机械臂 3 点/5 点触碰标定及 500 Hz 导纳内环完成，因此**两台 D435i 可直接替代复现**。
+2. **Gemini 336L 与 D435i 视角换算**：
+
+| 相机型号 | 彩色 RGB 视场角 | 策略输入 `observation.images.top`（斜俯视工位）建议高度 | 纯正顶垂直俯拍建议高度 | 腕部相机建议装法 |
+| :--- | :--- | :--- | :--- | :--- |
+| **Orbbec Gemini 336L**（原展台） | `94° H × 68° V` | 距桌面约 `46–50 cm` | 距画板约 `48–55 cm` | 距 G2P 法兰上方约 `5–6 cm`，向下前倾约 `20°` 对准笔尖接触区 |
+| **Intel RealSense D435i**（替代方案） | `69.4° H × 42.5° V` | 距桌面约 **`48–55 cm`** 斜俯视（`42.5° V` 与训练机位 `fovy ≈ 44°–46°` 高度接近，同时框全机械臂、书签、12 格调色盘、洗笔盆与海绵） | 距画板抬高至 **`60–75 cm`** 以覆盖约 `35×30 cm` 工作区 | 同上，取原生 `16:9` RGB（`640×360` 或 `1280×720`）送推理端缩放至 `224×224` |
+
+---
+
+## 六、相关资源与上下游链接
+
+- **Datawhale Hugging Face 权重与 1080p 原片**：<https://huggingface.co/Datawhale/mindscape-bookmark-force-vla>
+- **「心境书签」上游交互展台与 GitHub Pages 线上体验仓库**：<https://github.com/Ethan-Chen-plus/ddc2026-mindscape-bookmark>
+- **在线体验纯静态水墨书签互动版**：<https://ethan-chen-plus.github.io/ddc2026-mindscape-bookmark/>
