@@ -1,0 +1,14 @@
+# Core CPU MuJoCo Force-VLA & Bookmark Simulation (Zero-VRAM reproducible)
+mujoco>=3.1.6
+numpy>=1.26.0
+scipy>=1.11.0
+opencv-python-headless>=4.8.0
+Pillow>=10.0.0
+matplotlib>=3.8.0
+huggingface_hub>=0.25.0
+
+# Optional for live GPU pi0.5 policy serving / evaluation (install in a CUDA PyTorch env):
+# torch>=2.5.0
+# lerobot  # version supporting PI05Policy
+# Optional for LLM dynamic bookmark planning:
+# openai>=1.0.0

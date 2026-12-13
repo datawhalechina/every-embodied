@@ -35,14 +35,14 @@ import numpy as np
 from PIL import Image
 from scipy.spatial.transform import Rotation as R
 
-PAINTING_ROOT = Path(__file__).resolve().parent.parent
-SIM_DIR = PAINTING_ROOT / "sim" / "airbot_p7_painting"
-V2_DIR = SIM_DIR / "bookmark_v2"
-
 import sys
-for _p in (str(SIM_DIR), str(V2_DIR)):
-    if _p not in sys.path:
-        sys.path.insert(0, _p)
+_CODE_ROOT = Path(__file__).resolve().parent.parent
+if str(_CODE_ROOT) not in sys.path:
+    sys.path.insert(0, str(_CODE_ROOT))
+import _paths  # noqa: E402
+PAINTING_ROOT = _CODE_ROOT
+SIM_DIR = _paths.SIM_VENUE_DIR
+V2_DIR = _paths.BOOKMARK_V2_DIR
 
 import catalog as CAT  # noqa: E402
 import layout as LY  # noqa: E402
@@ -57,7 +57,7 @@ from build_p7_venue_scene import (  # noqa: E402
     build_venue_xml,
 )
 
-CALIB_FILE = PAINTING_ROOT / "hardware" / "venue_calibration.json"
+CALIB_FILE = _paths.out_root("calibration") / "venue_calibration.json"
 
 # Standard balanced standby / photo-clear posture (+32 deg to north-corridor side so top_cam sees 100% of bookmark!)
 P7_STANDBY_JOINTS = [0.55, -0.68, 0.0, -0.45, 0.0, 0.0, -0.88]

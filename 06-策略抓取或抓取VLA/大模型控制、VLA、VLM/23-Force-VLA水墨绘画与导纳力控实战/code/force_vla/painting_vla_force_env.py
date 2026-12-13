@@ -21,14 +21,15 @@ import numpy as np
 
 os.environ.setdefault("MUJOCO_GL", "egl")
 
-REF_VLA_ROOT = Path("/data/Data14TB2/ddc_painting_vla")
-PAINTING_ROOT = REF_VLA_ROOT / "painting_p7"
-HW_DIR = PAINTING_ROOT / "hardware"
-SIM_DIR = PAINTING_ROOT / "sim" / "airbot_p7_painting"
-V2_DIR = SIM_DIR / "bookmark_v2"
-for _p in (str(HW_DIR), str(SIM_DIR), str(V2_DIR)):
-    if _p not in sys.path:
-        sys.path.insert(0, _p)
+_CODE_ROOT = Path(__file__).resolve().parent.parent
+if str(_CODE_ROOT) not in sys.path:
+    sys.path.insert(0, str(_CODE_ROOT))
+import _paths  # noqa: E402
+REF_VLA_ROOT = _CODE_ROOT
+PAINTING_ROOT = _CODE_ROOT
+HW_DIR = _paths.SIM_VENUE_DIR
+SIM_DIR = _paths.SIM_VENUE_DIR
+V2_DIR = _paths.BOOKMARK_V2_DIR
 
 from p7_venue_engine import (  # noqa: E402
     P7_STANDBY_JOINTS,

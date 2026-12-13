@@ -346,7 +346,7 @@ if __name__ == "__main__":
     ap.add_argument("--dx-bm-mm", type=float, default=4.0)
     ap.add_argument("--dy-bm-mm", type=float, default=-3.0)
     ap.add_argument("--fz-threshold", type=float, default=0.08)
-    ap.add_argument("--out", type=str, default="/data/Data14TB2/ddc_painting_vla_force/reports/z_plane_calibration.json")
+    ap.add_argument("--out", type=str, default=str((Path(__file__).resolve().parent.parent / "outputs" / "force_vla" / "reports" / "z_plane_calibration.json")))
     args = ap.parse_args()
 
     env = PaintingVLAForceEnv(obs_size=224, fps=15, seed=42, enable_admittance=True)

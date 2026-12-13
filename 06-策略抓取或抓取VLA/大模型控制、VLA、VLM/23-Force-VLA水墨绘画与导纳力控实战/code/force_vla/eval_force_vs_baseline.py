@@ -24,8 +24,11 @@ os.environ.setdefault("MUJOCO_GL", "egl")
 os.environ.setdefault("HF_HUB_OFFLINE", "1")
 os.environ.setdefault("TRANSFORMERS_OFFLINE", "1")
 
-FORCE_ROOT = Path("/data/Data14TB2/ddc_painting_vla_force")
-sys.path.insert(0, str(FORCE_ROOT))
+_CODE_ROOT = Path(__file__).resolve().parent.parent
+if str(_CODE_ROOT) not in sys.path:
+    sys.path.insert(0, str(_CODE_ROOT))
+import _paths  # noqa: E402
+FORCE_ROOT = _paths.out_root("force_vla")
 
 from painting_vla_force_env import PaintingVLAForceEnv, TASKS
 
@@ -238,12 +241,12 @@ def main() -> None:
     ap.add_argument(
         "--baseline-ckpt",
         type=str,
-        default="/data/Data14TB2/ddc_painting_vla/runs/pi05_ab_v2_full/checkpoints/008000/pretrained_model",
+        default=str(_paths.find_checkpoint("pi05_ab_v2_full")),
     )
     ap.add_argument(
         "--force-ckpt",
         type=str,
-        default="/data/Data14TB2/ddc_painting_vla_force/runs/pi05_force_v1/checkpoints/004000/pretrained_model",
+        default=str(_paths.find_checkpoint("pi05_force_v1")),
     )
     ap.add_argument("--episodes-per-task", type=int, default=5)
     ap.add_argument("--seed-base", type=int, default=95000)

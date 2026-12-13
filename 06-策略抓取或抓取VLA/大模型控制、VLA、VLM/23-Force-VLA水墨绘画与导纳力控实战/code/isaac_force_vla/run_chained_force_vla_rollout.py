@@ -28,14 +28,14 @@ import numpy as np
 import torch
 from PIL import Image
 
-OUT_DIR = Path("/data/Data14TB2/ddc_painting_vla_force/isaac_force_vla")
-FORCE_ROOT = Path("/data/Data14TB2/ddc_painting_vla_force")
-HF_DIR = Path("/data/Data14TB2/ddc_painting_vla/p7_high_fidelity_sim")
-CKPT_PATH = FORCE_ROOT / "runs/pi05_force_v1/checkpoints/004000/pretrained_model"
-
-for _p in (str(FORCE_ROOT), str(HF_DIR)):
-    if _p not in sys.path:
-        sys.path.insert(0, _p)
+_CODE_ROOT = Path(__file__).resolve().parent.parent
+if str(_CODE_ROOT) not in sys.path:
+    sys.path.insert(0, str(_CODE_ROOT))
+import _paths  # noqa: E402
+OUT_DIR = _paths.out_root("isaac_force_vla")
+FORCE_ROOT = _paths.FORCE_VLA_DIR
+HF_DIR = _paths.P7_HF_DIR
+CKPT_PATH = _paths.find_checkpoint("pi05_force_v1")
 
 from llm_bookmark_planner import DEFAULT_THEME, generate_bookmark_plan  # noqa: E402
 from painting_vla_force_env import P7_STANDBY_JOINTS, PaintingVLAForceEnv, TASKS  # noqa: E402

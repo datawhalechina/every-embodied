@@ -20,8 +20,11 @@ import numpy as np
 
 os.environ.setdefault("MUJOCO_GL", "egl")
 
-FORCE_ROOT = Path("/data/Data14TB2/ddc_painting_vla_force")
-sys.path.insert(0, str(FORCE_ROOT))
+_CODE_ROOT = Path(__file__).resolve().parent.parent
+if str(_CODE_ROOT) not in sys.path:
+    sys.path.insert(0, str(_CODE_ROOT))
+import _paths  # noqa: E402
+FORCE_ROOT = _paths.out_root("force_vla")
 
 _WORKER_ENV = None
 

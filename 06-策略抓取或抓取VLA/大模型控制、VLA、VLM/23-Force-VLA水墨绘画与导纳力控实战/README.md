@@ -74,85 +74,86 @@ AIRBOT P7 七轴关节伺服（1:1 真实运动学，FK 误差 < 0.54 mm）
 
 ## 四、代码结构与模型权重下载
 
-本节 `code/` 目录收录了全部完整源码（约 `580 KB`，可直接运行与二次开发）：
+本节 `code/` 目录收录了全部完整、已去硬编码路径的可移植源码（43 个 Python 模块 + 参考画稿，约 `1.8 MB`，通过 `code/_paths.py` 自动定位本地权重与 3D 资产目录，clone 后可直接运行）：
 
 ```text
 23-Force-VLA水墨绘画与导纳力控实战/
 ├── README.md                                  # 本教程说明
 ├── assets/                                    # 预览 GIF、720p 演示视频与高清封面图
 └── code/
-    ├── README.md                              # 接口与双相机配置速查
-    ├── pi05_visual/                           # 7-DoF 双目纯 RGB π0.5 推理服务、采集与评测
-    │   ├── pi05_policy_server.py
-    │   ├── painting_vla_env.py
-    │   ├── eval_pi05_mujoco.py
-    │   ├── collect_ab_dataset.py
-    │   └── run_train_pi05_v2_full.sh
+    ├── _paths.py                              # 统一可移植路径解析器（自动发现 hf_bundle/ 与 outputs/）
+    ├── requirements.txt                       # 运行依赖清单
+    ├── README.md                              # 接口、资产下载与双相机配置速查
+    ├── bookmark_v2/                           # 纯 Python 水墨笔触库（33 元素几何、压感画笔、留白守卫）
+    ├── sim_venue/                             # AIRBOT P7 + G2P 1:1 运动学引擎与展台 MuJoCo 场景
+    ├── p7_high_fidelity/                      # 10-DOF 柔性毛笔、112×112 浅水波、粘弹性海绵、CAD/USD 导出工具
+    ├── pi05_visual/                           # 7-DoF 双目纯 RGB π0.5 推理服务、数据采集与闭环评测
     ├── force_vla/                             # 14-D Force-VLA 推理服务、3 点 Z 标定与 500 Hz 导纳闭环
-    │   ├── pi05_force_policy_server.py
-    │   ├── painting_vla_force_env.py
-    │   ├── z_plane_calibration.py
-    │   ├── llm_bookmark_planner.py
-    │   ├── full_bookmark_orchestrator.py
-    │   ├── collect_force_dataset.py
-    │   ├── eval_force_vs_baseline.py
-    │   └── run_train_pi05_force.sh
-    ├── isaac_force_vla/                       # 三层串联 Force-VLA 书签 7/7 闭环与 Isaac Sim 渲染
-    │   ├── run_chained_force_vla_rollout.py
-    │   ├── render_force_vla_study_isaac.py
-    │   └── chained_force_vla_report.json
-    ├── route_a_large_landscape/               # 路线 A《深山藏古寺》7,417 笔混合 Force-VLA 与明亮书房渲染
-    │   ├── run_route_a_shenshan_force_vla.py
-    │   ├── render_route_a_study_isaac.py
-    │   └── route_a_report.json
-    └── sim_venue/                             # AIRBOT P7 + G2P 1:1 运动学与展台布局配置
-        ├── p7_venue_engine.py
-        ├── build_p7_venue_scene.py
-        ├── venue_layout_config.json
-        └── airbot_p7_venue_scene.xml
+    ├── isaac_force_vla/                       # 三层串联 Force-VLA 书签 7/7 闭环与 Isaac Sim 5.1 渲染
+    └── route_a_large_landscape/               # 路线 A《深山藏古寺》7,417 笔提取、力控仿真与明亮书房渲染
 ```
 
-### 1. 从 Datawhale Hugging Face 下载微调权重
+### 1. 一键从 Datawhale Hugging Face 下载权重与 3D 资产包
 
-两个 `lerobot` $\pi_{0.5}$ 检查点（`pi05_ab_v2_full` 与 `pi05_force_v1`，各 `8.8 GB`）均公开托管在 `Datawhale/mindscape-bookmark-force-vla`：
+微调权重（`pi05_ab_v2_full/`、`pi05_force_v1/`）以及全套自包含 **3D CAD 与 Isaac Sim 书房资产包 `assets_3d/`（仅 `223 MB`，含原厂 `AirBot_P7_URDF_V5`、G2 夹爪 STL、ArtVIP 胡桃木中式书房 USD、RealSense D455 USD、`cad_meshes_shared.usdc` 与 4K HDRI）** 均公开托管在 `Datawhale/mindscape-bookmark-force-vla`：
 
 ```bash
-pip install -U huggingface_hub
+pip install -r code/requirements.txt
 
-# 按需拉取 7-DoF 视觉版或 14-D 力觉版权重
+# 仅跑高精 CAD MuJoCo / 路线 A / Isaac Sim 渲染（仅 223 MB）：
 huggingface-cli download Datawhale/mindscape-bookmark-force-vla \
-  --include "pi05_ab_v2_full/*" "pi05_force_v1/*" \
-  --local-dir ./checkpoints
+  --include "assets_3d/*" \
+  --local-dir ./hf_bundle
+
+# 同时拉取 7-DoF 视觉版与 14-D 力觉版 π0.5 模型权重（各 8.8 GB）：
+huggingface-cli download Datawhale/mindscape-bookmark-force-vla \
+  --include "assets_3d/*" "pi05_ab_v2_full/*" "pi05_force_v1/*" \
+  --local-dir ./hf_bundle
 ```
 
-### 2. 零显存快速验证三层力控闭环（CPU MuJoCo）
+> `code/_paths.py` 会自动扫描当前目录与章节目录下的 `./hf_bundle`（也支持通过环境变量 `FORCE_VLA_HF_DIR`、`FORCE_VLA_ASSETS_DIR`、`FORCE_VLA_CKPT_DIR`、`FORCE_VLA_OUT_DIR` 覆盖）。
 
-无需 GPU 权重，先用确定性力控专家模式验证 3 点 Z 平面标定与 500 Hz 导纳内环（`code/force_vla/full_bookmark_orchestrator.py`）：
+### 2. 零下载、零显存快速验证三层力控闭环（CPU MuJoCo，实测通过）
+
+无需下载任何大权重或 3D 资产，clone 本仓库后即可在 CPU 上直接跑通 **3 点触纸 Z 平面标定 + 500 Hz Z 导纳内环 + 7/7 书签阶段闭环**（`code/force_vla/full_bookmark_orchestrator.py`）：
 
 ```bash
-cd "06-策略抓取或抓取VLA/大模型控制、VLA、VLM/23-Force-VLA水墨绘画与导纳力控实战"
+cd "06-策略抓取或抓取VLA/大模型控制、VLA、VLM/23-Force-VLA水墨绘画与导纳力控实战/code"
 
 CUDA_VISIBLE_DEVICES="" MUJOCO_GL=osmesa \
-python code/force_vla/full_bookmark_orchestrator.py \
+python force_vla/full_bookmark_orchestrator.py \
   --mode expert_force \
   --dz-bm-mm 2.2 --dx-bm-mm 4.0 --dy-bm-mm -3.0
 ```
 
-运行后会输出每阶段标定与力控误差报告，确认未知抬升 `+2.2 mm` 下 3 点标定与 500 Hz Z 导纳零过压通过。
+在隔离环境中实测约 `58 s` 跑完 `7/7` 阶段（`recovered_dz = +2.262 mm` vs GT `+2.20 mm`，`RMS = 0.065 mm`，`over_press = 0`，`collisions = 0`），自动在 `code/outputs/force_vla/reports/` 生成 JSON 报告、最终画布 PNG 和 `full_bookmark_3layer_demo.mp4`。
 
-### 3. 启动 $\pi_{0.5}$ 推理服务（视觉版 / 力控版）
+### 3. 路线 A《深山藏古寺》7,417 笔提取、高精 CAD 仿真与 Isaac Sim 书房渲染
+
+```bash
+# 1) 从随附构图 ref_shenshan.jpg 提取 7,417 笔 5 层水墨计划（约 36 s，纯 CPU）
+python route_a_large_landscape/extract_landscape_strokes.py
+
+# 2) 运行路线 A 完整闭环（Layer-2 pi05_force_v1 移位蘸墨 + Layer-3a 5 点力标定 + Layer-3b 500 Hz 7,417 笔）
+python route_a_large_landscape/run_route_a_shenshan_force_vla.py
+
+# 3)（可选，需 Isaac Sim 5.1 Python 环境）渲染明亮暖白日光胡桃木书房四机位与实时力控 HUD 视频
+/path/to/isaacsim/python.sh route_a_large_landscape/render_route_a_study_isaac.py --video-spp 10 --still-spp 64
+```
+
+### 4. 启动 $\pi_{0.5}$ HTTP 推理服务（视觉版 / 力控版）
 
 环境需安装支持 `PI05Policy` 的 `lerobot` + PyTorch CUDA（如 `every-embodied` 中的 $\pi_{0.5}$ 环境）：
 
 ```bash
 # 7-DoF 双目纯 RGB 版 π0.5 HTTP 服务（默认端口 18080）
-python code/pi05_visual/pi05_policy_server.py \
-  --checkpoint ./checkpoints/pi05_ab_v2_full \
+python pi05_visual/pi05_policy_server.py \
+  --checkpoint ../hf_bundle/pi05_ab_v2_full \
   --port 18080
 
 # 或启动 14-D 力觉感知版 π0.5 HTTP 服务（默认端口 18081）
-python code/force_vla/pi05_force_policy_server.py \
-  --checkpoint ./checkpoints/pi05_force_v1 \
+python force_vla/pi05_force_policy_server.py \
+  --checkpoint ../hf_bundle/pi05_force_v1 \
   --port 18081
 ```
 
@@ -183,7 +184,7 @@ paint red sun on the bookmark
 paint bamboo stalk on the bookmark
 ```
 
-> **提示**：`code/isaac_force_vla/` 与 `code/route_a_large_landscape/` 中的脚本保留了工作站本地默认路径常量（如原厂 `AirBot_P7_URDF_V5` STL 网格与 ArtVIP 中式书房 USD 场景路径），在其它机器复现渲染时请通过对应 CLI 参数（`--checkpoint`、`--xml`、`--out-dir`）指向本地资产路径。
+> **环境变量覆盖说明**：所有脚本均通过 `code/_paths.py` 自动定位 `./hf_bundle` 与 `./outputs`，如需自定义目录，直接设置 `FORCE_VLA_HF_DIR`、`FORCE_VLA_ASSETS_DIR`、`FORCE_VLA_CKPT_DIR` 或 `FORCE_VLA_OUT_DIR` 即可，无需修改任何 Python 源码。
 
 ---
 

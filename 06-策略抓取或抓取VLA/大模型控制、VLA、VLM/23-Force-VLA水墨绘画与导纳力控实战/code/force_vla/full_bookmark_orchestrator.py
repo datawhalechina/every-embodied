@@ -36,9 +36,11 @@ import cv2
 import numpy as np
 from PIL import Image
 
-FORCE_ROOT = Path("/data/Data14TB2/ddc_painting_vla_force")
-if str(FORCE_ROOT) not in sys.path:
-    sys.path.insert(0, str(FORCE_ROOT))
+_CODE_ROOT = Path(__file__).resolve().parent.parent
+if str(_CODE_ROOT) not in sys.path:
+    sys.path.insert(0, str(_CODE_ROOT))
+import _paths  # noqa: E402
+FORCE_ROOT = _paths.out_root("force_vla")
 
 from llm_bookmark_planner import DEFAULT_THEME, generate_bookmark_plan
 from painting_vla_force_env import PaintingVLAForceEnv, TASKS, press_to_target_fz

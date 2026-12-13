@@ -28,8 +28,11 @@ os.environ.setdefault("MUJOCO_GL", "egl")
 os.environ.setdefault("HF_HUB_OFFLINE", "1")
 os.environ.setdefault("TRANSFORMERS_OFFLINE", "1")
 
-VLA_ROOT = Path("/data/Data14TB2/ddc_painting_vla")
-sys.path.insert(0, str(VLA_ROOT))
+_CODE_ROOT = Path(__file__).resolve().parent.parent
+if str(_CODE_ROOT) not in sys.path:
+    sys.path.insert(0, str(_CODE_ROOT))
+import _paths  # noqa: E402
+VLA_ROOT = _paths.out_root("pi05_visual")
 
 from painting_vla_env import PaintingVLAEnv, TASKS
 

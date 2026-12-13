@@ -22,8 +22,12 @@ import cv2
 import numpy as np
 from PIL import Image, ImageFilter
 
-OUT_ROOT = Path("/data/Data14TB2/ddc_painting_vla_force/isaac_force_vla")
-HF_DIR = Path("/data/Data14TB2/ddc_painting_vla/p7_high_fidelity_sim")
+_CODE_ROOT = Path(__file__).resolve().parent.parent
+if str(_CODE_ROOT) not in sys.path:
+    sys.path.insert(0, str(_CODE_ROOT))
+import _paths  # noqa: E402
+OUT_ROOT = _paths.out_root("isaac_force_vla")
+HF_DIR = _paths.P7_HF_DIR
 
 DEFAULT_NPZ = OUT_ROOT / "force_vla_isaac_traj.npz"
 DEFAULT_XML = OUT_ROOT / "airbot_p7_force_vla_cad_scene.xml"
@@ -31,14 +35,12 @@ DEFAULT_REPORT = OUT_ROOT / "chained_force_vla_report.json"
 DEFAULT_STAGE_DIR = OUT_ROOT / "usd_stage"
 DEFAULT_OUT_DIR = OUT_ROOT / "renders"
 
-SHARED_USDC = HF_DIR / "isaac_usd_realcam/cad_meshes_shared.usdc"
-HDRI_PATH = Path("/data/Data14TB/robotics_shared/repos/aura_home_20261019/usd-home-v1/textures/qwantani_4k.hdr")
-ISAAC_ASSETS = Path("/home/ubuntu/isaacsim_assets_5.0/Assets/Isaac/5.0/Isaac")
-RSD455_USD = ISAAC_ASSETS / "Sensors/Intel/RealSense/rsd455.usd"
-ARTVIP_SCENES = Path("/data/Data14TB/robotics_shared/datasets/artvip/ArtVIP/Scenes")
-STUDY_ROOM_USD = ARTVIP_SCENES / "dining_room/diningroom.usd"
-ARTVIP_WALNUT = ARTVIP_SCENES / "dining_room/teatable/model_teatable.usd"
-PIPER_SRC = Path("/data/Data14TB2/opt-po/work/PiPER-Xiangqi/source")
+SHARED_USDC = _paths.shared_cad_usdc_path()
+HDRI_PATH = _paths.hdri_path()
+RSD455_USD = _paths.rsd455_usd_path()
+STUDY_ROOM_USD = _paths.study_room_usd_path()
+ARTVIP_WALNUT = _paths.teatable_usd_path()
+PIPER_SRC = _paths.P7_HF_DIR
 
 
 def _draw_waveform(

@@ -43,16 +43,16 @@ import mujoco
 import numpy as np
 import torch
 
-ROUTE_A_DIR = Path("/data/Data14TB2/ddc_painting_vla_force/large_landscape/route_a_force_vla")
-STUDY_REF_DIR = Path("/data/Data14TB2/ddc_painting_vla_force/large_landscape/isaac_study")
-WORK_DIR = Path("/data/Data14TB2/ddc_painting_vla_force/large_landscape")
-FORCE_ROOT = Path("/data/Data14TB2/ddc_painting_vla_force")
-HF_DIR = Path("/data/Data14TB2/ddc_painting_vla/p7_high_fidelity_sim")
-CKPT_PATH = FORCE_ROOT / "runs/pi05_force_v1/checkpoints/004000/pretrained_model"
-
-for _p in (str(FORCE_ROOT), str(HF_DIR), str(WORK_DIR), str(STUDY_REF_DIR)):
-    if _p not in sys.path:
-        sys.path.insert(0, _p)
+_CODE_ROOT = Path(__file__).resolve().parent.parent
+if str(_CODE_ROOT) not in sys.path:
+    sys.path.insert(0, str(_CODE_ROOT))
+import _paths  # noqa: E402
+ROUTE_A_DIR = _paths.out_root("route_a_large_landscape")
+STUDY_REF_DIR = _paths.ROUTE_A_DIR
+WORK_DIR = _paths.out_root("route_a_large_landscape")
+FORCE_ROOT = _paths.FORCE_VLA_DIR
+HF_DIR = _paths.P7_HF_DIR
+CKPT_PATH = _paths.find_checkpoint("pi05_force_v1")
 
 from build_p7_cad_venue_scene import VENUE_LAYOUT  # noqa: E402
 from extract_landscape_strokes import (  # noqa: E402
