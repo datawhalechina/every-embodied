@@ -13,7 +13,7 @@
 
 ## 当前专题
 
-- [OpenClaw 家庭物资助手](./02-OpenClaw家庭物资助手/README.md)
+- [OpenClaw 家庭物资助手（囤囤钳 TuntunClaw）](./02-OpenClaw家庭物资助手/README.md) · [实物现场版与真机演示](./02-OpenClaw家庭物资助手/README_05_实物现场版与真机演示.md)
 - [地瓜机器人新版教程桌宠](./03-地瓜机器人新版教程桌宠/README.md)
 - [AMD ROCm 策略复刻专题](./04-AMD-ROCm策略复刻专题/README.md)
 

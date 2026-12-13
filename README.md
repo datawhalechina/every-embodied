@@ -287,6 +287,11 @@
       <br><strong><a href="./06-策略抓取或抓取VLA/大模型控制、VLA、VLM/23-Force-VLA水墨绘画与导纳力控实战/README.md#11-真机实拍演示airbot-p7--g2p--地瓜-rdk-s600">AIRBOT P7 真机多色水墨书签</a></strong>
       <br><sub>真机实拍 · 多色运笔、涡旋洗笔与三视角闭环</sub> · <a href="./06-策略抓取或抓取VLA/大模型控制、VLA、VLM/23-Force-VLA水墨绘画与导纳力控实战/assets/real-p7-bookmark-sequence.mp4">观看视频</a>
     </td>
+    <td width="33%" valign="top" align="center">
+      <a href="./16-专题组队学习/02-OpenClaw家庭物资助手/assets/tuntunclaw-nero-real-demo.mp4"><img src="./16-专题组队学习/02-OpenClaw家庭物资助手/assets/tuntunclaw-nero-real-preview.gif" width="100%" alt="TuntunClaw 囤囤钳真机实物版：松灵 NERO 7 轴机械臂与地瓜 RDK X5 连续取送归位预览"></a>
+      <br><strong><a href="./16-专题组队学习/02-OpenClaw家庭物资助手/README_05_实物现场版与真机演示.md">TuntunClaw 囤囤钳真机实物版</a></strong>
+      <br><sub>真机实拍 · NERO 七轴 + RDK X5 单板取送归位</sub> · <a href="./16-专题组队学习/02-OpenClaw家庭物资助手/assets/tuntunclaw-nero-real-demo.mp4">观看视频</a>
+    </td>
   </tr>
 
 
@@ -340,6 +345,8 @@
   两段完整回合均在 AMD Ryzen AI MAX+ 395 上完成闭环推理和视频录制。查看 [AMD Physical AI 仿真基准与长程视频复现教程](./16-专题组队学习/04-AMD-ROCm策略复刻专题/README_09_AMD_Physical_AI仿真基准与长程视频复现.md)，继续学习 Every Embodied、RoboCasa365、DexJoCo、DISCOVERSE、RoboWits 和 Unitree G1 的任务协议、评估结果与多视角导出流程。
 
   ## 🔥 News & Highlights
+
+  - **[2026-12-13]** 更新 [OpenClaw 家庭物资助手（囤囤钳 TuntunClaw）](./16-专题组队学习/02-OpenClaw家庭物资助手/README_05_实物现场版与真机演示.md)：新增 **松灵 NERO 7 轴 + 地瓜 RDK X5 单板全脱机**实物现场版真机演示视频（42 s）、6 步连续取送归位视频帧序列、DDC 2026 展台 AI 7 分区视觉标点与 1:1 MuJoCo 数字孪生对照。
 
   - **[2026-12-13]** 新增 [AIRBOT P7 × Force-VLA 水墨绘画与 500 Hz 导纳力控实战](./06-策略抓取或抓取VLA/大模型控制、VLA、VLM/23-Force-VLA水墨绘画与导纳力控实战/README.md)：完整开源 AIRBOT P7 真机多色宣纸作画与三视角洗笔实拍序列、7-DoF 视觉版与 14-D 力觉版 $\pi_{0.5}$ 权重（Datawhale Hugging Face）、223 MB 自包含 3D CAD 与书房资产包、3 点/5 点触纸 Z 平面标定与 500 Hz 导纳源码、RealSense D435i 双相机复现指南及四机位书房《深山藏古寺》仿真视频。
 
@@ -455,6 +462,8 @@
 
   AIRBOT P7 × Force-VLA 水墨绘画与导纳力控：[真机多色作画与三视角洗笔实拍（44s）](./06-策略抓取或抓取VLA/大模型控制、VLA、VLM/23-Force-VLA水墨绘画与导纳力控实战/assets/real-p7-bookmark-sequence.mp4) · [《深山藏古寺》四机位书房仿真（49s）](./06-策略抓取或抓取VLA/大模型控制、VLA、VLM/23-Force-VLA水墨绘画与导纳力控实战/assets/shenshan-study-quad-4cam.mp4) · [实时力控遥测 HUD](./06-策略抓取或抓取VLA/大模型控制、VLA、VLM/23-Force-VLA水墨绘画与导纳力控实战/assets/shenshan-route-a-force-hud.mp4) · [完整源码与权重教程](./06-策略抓取或抓取VLA/大模型控制、VLA、VLM/23-Force-VLA水墨绘画与导纳力控实战/README.md)
 
+  TuntunClaw 囤囤钳真机实物版（NERO 7 轴 + 地瓜 RDK X5）：[真机连续取送归位与展台实拍（42s）](./16-专题组队学习/02-OpenClaw家庭物资助手/assets/tuntunclaw-nero-real-demo.mp4) · [视频关键帧序列与脱机部署教程](./16-专题组队学习/02-OpenClaw家庭物资助手/README_05_实物现场版与真机演示.md)
+
   G0.5 × 机器人弹琴：[《我爱你，中国》音乐室成片](./06-策略抓取或抓取VLA/大模型控制、VLA、VLM/20-GPT6-Astra机器人弹琴与上下文工程/assets/piano-xiaohongshu.mp4) · [钢琴移位续弹视频](./06-策略抓取或抓取VLA/大模型控制、VLA、VLM/20-GPT6-Astra机器人弹琴与上下文工程/assets/piano-relocation-performance.mp4) · [开源复现教程](./06-策略抓取或抓取VLA/大模型控制、VLA、VLM/20-GPT6-Astra机器人弹琴与上下文工程/README.md)
 
   Habitat导航基础复现： https://www.datawhale.cn/learn/content/258/6154
@@ -517,6 +526,7 @@
 
 | 专题 | 关键内容 | 状态 |
 | :--- | :--- | :--- |
+| **OpenClaw 家庭物资助手（囤囤钳 TuntunClaw）** | [专题首页](./16-专题组队学习/02-OpenClaw家庭物资助手/README.md)、[OpenClaw 与飞书接入](./16-专题组队学习/02-OpenClaw家庭物资助手/README_02_OpenClaw与飞书接入.md)、[库存与多维表格同步](./16-专题组队学习/02-OpenClaw家庭物资助手/README_03_库存与多维表格同步.md)、[实物现场版与真机演示](./16-专题组队学习/02-OpenClaw家庭物资助手/README_05_实物现场版与真机演示.md) | ✅ |
 | **星海图 G0.5 仿真复现专题** | [专题首页](./16-专题组队学习/10-星海图G0.5仿真复现专题/README.md)、[双手弹琴](./16-专题组队学习/10-星海图G0.5仿真复现专题/01-双手弹琴.md)、[叠衣服与桌面整理](./16-专题组队学习/10-星海图G0.5仿真复现专题/02-叠衣服与桌面整理.md)、[万圣节收纳](./16-专题组队学习/10-星海图G0.5仿真复现专题/03-万圣节收纳.md) | ✅ |
 | **Aura 交互机器人与具身 Agent** | [14 天组队学习](./16-专题组队学习/09-Aura交互机器人与具身Agent专题/README.md)、[SDK 与视觉](./16-专题组队学习/09-Aura交互机器人与具身Agent专题/01-学习资料/02-SDK遥测相机与视觉工作台.md)、[同家庭三罐任务与完整多视角视频](./16-专题组队学习/09-Aura交互机器人与具身Agent专题/视频目录.md) | ✅ |
 | **Jumper 螃蟹机器人专题** | [专题首页](./16-专题组队学习/07-Jumper螃蟹机器人专题/README.md)、[三足行走](./16-专题组队学习/07-Jumper螃蟹机器人专题/03-Notebook/03_动作训练与评估.ipynb)、[跳跃](./16-专题组队学习/07-Jumper螃蟹机器人专题/03-Notebook/06_跳跃_参考动作训练与评估.ipynb)、[舞蹈](./16-专题组队学习/07-Jumper螃蟹机器人专题/03-Notebook/07_舞蹈_参考动作训练与评估.ipynb) | ✅ |
