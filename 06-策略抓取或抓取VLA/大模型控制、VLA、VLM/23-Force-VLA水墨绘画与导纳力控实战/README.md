@@ -50,7 +50,9 @@
 
 ---
 
-## 二、为什么需要三层 Force-VLA：$\pi_{0.5}$ 策略与 500 Hz 导纳力控的分工
+## 二、核心算法架构：三层 Force-VLA 力控与大幅水墨生成逻辑
+
+### 2.1 三层 Force-VLA：$\pi_{0.5}$ 策略与 500 Hz 导纳力控的分工
 
 在柔性毛笔水墨任务里，纯视觉位置策略（如 15 Hz $\pi_{0.5}$）和底层高频力控（500 Hz Z 轴导纳）解决的是两类完全不同的不确定性：
 
@@ -77,6 +79,47 @@ AIRBOT P7 七轴关节伺服（1:1 真实运动学，FK 误差 < 0.54 mm）
 | **核心感知** | 双目纯 RGB（`top` + `wrist`）+ 14-D 本体与六维力状态 + 语言指令 | 六维力/力矩传感器法向力 `Fz` |
 | **擅长解决的问题** | 颜料盒/书签 **XY 平面视觉移位**（如 `(+6, -5) mm` 盲寻墨格）、多技能语义切换、动态规划目标压感 `fz_target` | 未知 **Z 向桌面垫高、双轴倾角、局部纸面翘曲**，防止笔杆砸纸过压或悬空漏墨 |
 | **组合方式（路线 A）** | 用真实 `pi05_force_v1` 处理移位墨盒视觉闭环蘸墨与书签交互技能 | 用 5 点力标定 + 500 Hz 导纳无缝承接 7,417 笔大幅水墨执行 |
+
+---
+
+### 2.2 大幅水墨《深山藏古寺》的完整生成与排程逻辑（5 层 7,417 笔）
+
+相比单元素书签，路线 A 大幅山水《深山藏古寺》（`300 × 225 mm`，`1600 × 1200 px`）需要从空白程序化生宣纸起笔、**零参考图像素拷贝**地分解出可执行机械臂笔划。实际开源算法由 `code/route_a_large_landscape/extract_landscape_strokes.py` 与 `run_route_a_shenshan_force_vla.py` 构成完整四阶段流水线：
+
+![AIRBOT P7 × Force-VLA 大幅水墨《深山藏古寺》完整生成与物理力控架构](assets/shenshan-pipeline-architecture.png)
+
+| 阶段 | 对应源码模块 | 实际算法与关键参数 | 解决的核心绘画问题 |
+| :--- | :--- | :--- | :--- |
+| **Stage 1：结构解析与留白保护** | `build_importance_maps()`、`compute_tangent_field()` | 3 尺度双边滤波引导 + 亮部留白距离场 `dist_bright` + 多尺度结构张量切线场（`sigma = 3.8 → 0.65`）+ 生宣纸齿纤维图 `make_paper_fiber_grain()` | 笔锋沿山脊/崖壁纹理行笔；用 `dist_bright` 动态限制宽笔半径，防止淡墨渲染溢出云雾、瀑布与屋檐高光 |
+| **Stage 2：5 层「先淡后浓」笔触分解** | `generate_full_coverage_layer()`、`extract_gain_verified_ink_contours()`、`extract_calligraphy_and_seals()` | **L1–L2** 宽笔打底与青绿/赭石设色（`1.9–9.6 mm`，保守分位取色 `p70→p54` + 非对称过暗惩罚 `over_dark_penalty = 2.5→1.6`）；**L3–L4b** 细皴与精勾（`0.42–2.20 mm`，叠加纸齿干笔 `dryness` 并逐笔检验残差增益）；**L4a/c/d–L5** 用 **Zhang-Suen 细化骨架**提取古寺、松枝与左上题款，四大地标区加密 + 阴/阳文双朱砂印章 | 共提取 **`7,417` 笔**，严格按中国画“先淡后浓、计白当黑”逐层累积，空白生宣起画离线预览 `PSNR = 22.67 dB` |
+| **Stage 3：13 批次色阶与可逆 `2-opt` 排程** | `batch_order`、`optimize_stroke_order()` | 按层与颜料格合批为 **13 个执行批次**（淡墨 → 青绿 → 赭石 → 中墨 → 焦墨 → 朱砂），批内执行**贪心最近邻 + 可逆 `2-opt`**（允许自动反转笔划起止端，`window = 28`），导出 `shenshan_strokes.json` | 全幅 `7,417` 笔仅需 **16 次蘸墨、12 次洗笔吸干**，大幅缩短空中无效移动并统一携带压感 `press` 与精细度 `precision` 标记 |
+| **Stage 4：三层 Force-VLA 500 Hz 物理执行** | `run_route_a_shenshan_force_vla.py`、`render_route_a_study_isaac.py` | 串联 **L2 `pi05_force_v1` 移位视觉蘸墨** + **L3a 5 点触纸 Z 平面标定** + **L3b MuJoCo 500 Hz 混合 Z 导纳**（`545,944` 物理步）+ **Isaac Sim 5.1 RTX** 明亮书房四机位与力控 HUD 渲染 | 在垫高 `+2.40 mm`、双轴倾角 `(+0.008, -0.006)` 与 `±0.45 mm` 局部翘曲下实现 `over_press = 0`、`air_ink = 0`、实画 `PSNR = 20.75 dB` |
+
+<details>
+<summary>展开查看 Mermaid 文本流程图源码（可直接复用或二次编辑）</summary>
+
+```mermaid
+flowchart TD
+    IN["输入：参考水墨图 ref_shenshan.jpg (1600x1200) + 程序化空白生宣基底"] --> S1["Stage 1：图像结构解析与留白保护"]
+    S1 --> S1A["3 尺度双边滤波引导"]
+    S1 --> S1B["亮部留白距离场 dist_bright (云雾/瀑布限宽)"]
+    S1 --> S1C["多尺度结构张量切线场 (sigma 3.8 -> 0.65)"]
+    S1 --> S1D["重要度权重与生宣纸齿肌理"]
+    S1A & S1B & S1C & S1D --> S2["Stage 2：5 层先淡后浓笔触分解 (7,417 笔)"]
+    S2 --> S2A["L1-L2 泼染与设色：宽笔 1.9-9.6 mm + 保守分位取色 + 非对称过暗惩罚"]
+    S2 --> S2B["L3-L4b 细皴与精勾：笔宽 0.42-2.20 mm + 纸齿飞白 + 逐笔增益校验"]
+    S2 --> S2C["L4a/c/d-L5 骨架与双印：Zhang-Suen 骨架提取 + 四大地标加密 + 阴阳文朱砂印"]
+    S2A & S2B & S2C --> S3["Stage 3：墨分五色 13 批次排程与可逆 2-opt"]
+    S3 --> S3A["13 批次按层与颜料格合批 (16 次蘸墨 / 12 次洗笔吸干)"]
+    S3 --> S3B["贪心最近邻 + 可逆 2-opt 走刀优化 -> shenshan_strokes.json"]
+    S3A & S3B --> S4["Stage 4：三层 Force-VLA 500 Hz 物理闭环执行"]
+    S4 --> L2["Layer 2：pi05_force_v1 移位墨盒视觉闭环蘸墨 (0.08 mm 误差)"]
+    L2 --> L3A["Layer 3a：5 点六维力触纸 Z 平面标定 (恢复垫高与双轴倾角)"]
+    L3A --> L3B["Layer 3b：MuJoCo 500 Hz 混合 Z 导纳 (545,944 步, over_press=0, air_ink=0)"]
+    L3B --> OUT["输出：Isaac Sim 5.1 RTX 四机位书房 MP4 / 力控遥测 HUD / route_a_report.json"]
+```
+
+</details>
 
 ---
 
