@@ -64,17 +64,17 @@ ONNX 使用与 RDK X5 SDK 匹配的工具链编译为 HBM，编译在 Ubuntu Doc
 
 ## 任务与学习内容
 
-| 任务 | 学习内容 | 演示 |
-| --- | --- | --- |
-| 篮球平衡 | 观测与动作、PPO、循环网络和接触奖励 | 篮球上保持平衡 |
-| 浏览器物理扰动 | MuJoCo 状态、外力交互、录制与可视化 | 拖拽与外力交互 |
-| 高跷行走 | BAM 执行器、形态课程和动作平滑 | 25 cm / 200 cm 高跷行走 |
-| 摆动旋转 | 任务奖励、ONNX 导出和部署接口 | 荡秋千与旋转 |
-| 球平衡与 FastSAC | FastSAC 训练、模型导出与评测 | 球面平衡训练 |
-| 梯面攀爬 | 攀爬与起身双策略、横档接触和课程训练 | GPU 推理完成爬梯、登桌与站稳 |
-| RDK X5 / 网页部署 | HBM 编译、BPU 推理、TCP 和多策略调度 | 板端推理与仿真行走 |
-| LightNav-0 视觉语言导航 | 图像与语言、轨迹预测、MPC 和多场景实验 | 住宅、客厅与走廊导航 |
-| 跨缝跳跃（拓展） | 起跳与落地奖励、PPO 续训、ONNX 对齐 | 跨过间隙，在低平台落地站稳 |
+| 任务 | 学习入口（点击直达） | 学习内容 | 演示 |
+| --- | --- | --- | --- |
+| Task 1：篮球平衡 | [图文教程](./01-任务资料/01-MicroDuck篮球平衡强化学习/README.md) · [01 Notebook](./03-Notebook/01_篮球平衡_PPO_ONNX_BPU_MuJoCo.ipynb) | 观测与动作、PPO、循环网络和接触奖励 | 篮球上保持平衡 |
+| Task 2：浏览器物理扰动 | [图文教程](./01-任务资料/02-mjswan-MicroDuck浏览器物理扰动/README.md) · [02 Notebook](./03-Notebook/02_浏览器物理扰动_回放与接口.ipynb) | MuJoCo 状态、外力交互、录制与可视化 | 拖拽与外力交互 |
+| Task 3：高跷行走 | [图文教程](./01-任务资料/03-MicroDuck高跷行走强化学习复现/README.md) · [03 Notebook](./03-Notebook/03_高跷行走_课程与ONNX_BPU.ipynb) | BAM 执行器、形态课程和动作平滑 | 25 cm / 200 cm 高跷行走 |
+| Task 4：摆动旋转 | [图文教程](./01-任务资料/04-MicroDuck摆动旋转强化学习复现/README.md) · [04 Notebook](./03-Notebook/04_摆动旋转_ONNX_BPU_MuJoCo.ipynb) | 任务奖励、ONNX 导出和部署接口 | 荡秋千与旋转 |
+| Task 5：球平衡与 FastSAC | [图文教程](./01-任务资料/05-MotrixLab-MicroDuck球平衡与FastSAC/README.md) · [05 Notebook](./03-Notebook/05_球平衡_FastSAC_ONNX_BPU.ipynb) | FastSAC 训练、模型导出与评测 | 球面平衡训练 |
+| Task 6：梯面攀爬 | [图文教程](./01-任务资料/06-MicroDuck梯面攀爬强化学习导读/README.md) · [06 Notebook](./03-Notebook/06_梯面攀爬_接触与部署模板.ipynb) | 攀爬与起身双策略、横档接触和课程训练 | GPU 推理完成爬梯、登桌与站稳 |
+| Task 7：RDK X5 / 网页部署 | [图文教程](./01-任务资料/07-RDK端侧与网页部署/README.md) · [07 Notebook](./03-Notebook/07_RDK网页与多策略_BPU验收.ipynb) | HBM 编译、BPU 推理、TCP 和多策略调度 | 板端推理与仿真行走 |
+| Task 8：LightNav-0 视觉语言导航 | [环境与场景说明](./02-可运行代码/lightnav-learning/README.md) · [08 Notebook](./03-Notebook/08_LightNav0_视觉语言导航_GPU_多场景.ipynb) | 图像与语言、轨迹预测、MPC 和多场景实验 | 住宅、客厅与走廊导航 |
+| 拓展：跨缝跳跃 | [图文教程](./01-任务资料/08-MicroDuck跨缝跳跃/README.md) · [09 Notebook](./03-Notebook/09_跨缝跳跃_PPO_GPU_ONNX.ipynb) | 起跳与落地奖励、PPO 续训、ONNX 对齐 | 跨过间隙，在低平台落地站稳 |
 
 ## 配套代码
 

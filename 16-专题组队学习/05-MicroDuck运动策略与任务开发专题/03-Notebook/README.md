@@ -56,18 +56,18 @@ Notebook 直接展开控制循环：`sim.observation()` 读取当前物理状态
 
 ## Notebook 清单
 
-| Notebook | 主线 |
-| :-- | :-- |
-| [00_MuJoCo策略控制_HelloWorld.ipynb](./00_MuJoCo策略控制_HelloWorld.ipynb) | 自动下载行走模型、前进/转向/停止、实时 ONNX → MuJoCo（入门） |
-| `01_篮球平衡_PPO_ONNX_BPU_MuJoCo.ipynb` | 速度命令、球场景、PPO、策略导出 |
-| `02_浏览器物理扰动_回放与接口.ipynb` | MuJoCo 状态、外力扰动、网页回放 |
-| `03_高跷行走_课程与ONNX_BPU.ipynb` | BAM、形态课程、动作平滑、部署契约 |
-| `04_摆动旋转_ONNX_BPU_MuJoCo.ipynb` | 摆动任务和仓库内置 ONNX 示例 |
-| `05_球平衡_FastSAC_ONNX_BPU.ipynb` | FastSAC 与另一套任务接口的对照 |
-| `06_梯面攀爬_接触与部署模板.ipynb` | 爬梯、登桌、起身双策略切换和课程训练 |
-| `07_RDK网页与多策略_BPU验收.ipynb` | 行走策略直接接入、RDK TCP、多策略切换、BPU 验收 |
-| `08_LightNav0_视觉语言导航_GPU_多场景.ipynb` | 预训练模型、图像与语言、MPC、住宅/客厅/走廊 |
-| `09_跨缝跳跃_PPO_GPU_ONNX.ipynb` | 起跳与落地、10 轮 PPO 续训、GPU 视频和 ONNX 对齐（拓展） |
+| 任务 | Notebook（点击直达） | 配套图文教程 | 主线 |
+| :-- | :-- | :-- | :-- |
+| 热身 | [00_MuJoCo策略控制_HelloWorld.ipynb](./00_MuJoCo策略控制_HelloWorld.ipynb) | [最小环境说明](../02-可运行代码/hello-world/README.md) | 自动下载行走模型、前进/转向/停止、实时 ONNX → MuJoCo（入门） |
+| Task 1 | [01_篮球平衡_PPO_ONNX_BPU_MuJoCo.ipynb](./01_篮球平衡_PPO_ONNX_BPU_MuJoCo.ipynb) | [篮球平衡教程](../01-任务资料/01-MicroDuck篮球平衡强化学习/README.md) | 速度命令、球场景、PPO、策略导出 |
+| Task 2 | [02_浏览器物理扰动_回放与接口.ipynb](./02_浏览器物理扰动_回放与接口.ipynb) | [浏览器扰动教程](../01-任务资料/02-mjswan-MicroDuck浏览器物理扰动/README.md) | MuJoCo 状态、外力扰动、网页回放 |
+| Task 3 | [03_高跷行走_课程与ONNX_BPU.ipynb](./03_高跷行走_课程与ONNX_BPU.ipynb) | [高跷行走教程](../01-任务资料/03-MicroDuck高跷行走强化学习复现/README.md) | BAM、形态课程、动作平滑、部署契约 |
+| Task 4 | [04_摆动旋转_ONNX_BPU_MuJoCo.ipynb](./04_摆动旋转_ONNX_BPU_MuJoCo.ipynb) | [摆动旋转教程](../01-任务资料/04-MicroDuck摆动旋转强化学习复现/README.md) | 摆动任务和仓库内置 ONNX 示例 |
+| Task 5 | [05_球平衡_FastSAC_ONNX_BPU.ipynb](./05_球平衡_FastSAC_ONNX_BPU.ipynb) | [球平衡与 FastSAC 教程](../01-任务资料/05-MotrixLab-MicroDuck球平衡与FastSAC/README.md) | FastSAC 与另一套任务接口的对照 |
+| Task 6 | [06_梯面攀爬_接触与部署模板.ipynb](./06_梯面攀爬_接触与部署模板.ipynb) | [梯面攀爬教程](../01-任务资料/06-MicroDuck梯面攀爬强化学习导读/README.md) | 爬梯、登桌、起身双策略切换和课程训练 |
+| Task 7 | [07_RDK网页与多策略_BPU验收.ipynb](./07_RDK网页与多策略_BPU验收.ipynb) | [RDK 与网页部署教程](../01-任务资料/07-RDK端侧与网页部署/README.md) | 行走策略直接接入、RDK TCP、多策略切换、BPU 验收 |
+| Task 8 | [08_LightNav0_视觉语言导航_GPU_多场景.ipynb](./08_LightNav0_视觉语言导航_GPU_多场景.ipynb) | [导航环境与场景说明](../02-可运行代码/lightnav-learning/README.md) | 预训练模型、图像与语言、MPC、住宅/客厅/走廊 |
+| 拓展 | [09_跨缝跳跃_PPO_GPU_ONNX.ipynb](./09_跨缝跳跃_PPO_GPU_ONNX.ipynb) | [跨缝跳跃教程](../01-任务资料/08-MicroDuck跨缝跳跃/README.md) | 起跳与落地、10 轮 PPO 续训、GPU 视频和 ONNX 对齐（拓展） |
 
 ## 跨缝跳跃拓展
 
