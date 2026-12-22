@@ -1,0 +1,240 @@
+{
+  "schema_version": "ee_arm7_pro_optical_bandwidth_v1",
+  "font_used": "Noto Sans CJK SC",
+  "framing_constants": {
+    "eth_l1_overhead_bytes": 38,
+    "ipv4_bytes": 20,
+    "udp_bytes": 8,
+    "rtp_chunk_bytes": 16,
+    "mtu_bytes": 1500,
+    "udp_max_payload_bytes": 1456,
+    "udp_wire_bytes": 1538,
+    "udp_overhead_factor": 1.056319,
+    "udp_overhead_pct": 5.632,
+    "usb3_gen1_line_mbps": 5000.0,
+    "usb3_gen1_effective_payload_mbps": 3600.0
+  },
+  "control_1khz_budget": {
+    "ecat_7axis_pdo_per_axis_bytes": 20,
+    "ecat_frame_wire_bytes": 192,
+    "ecat_1khz_mbps_per_dir": 1.536,
+    "aux_telemetry_wire_bytes": 194,
+    "aux_telemetry_1khz_mbps": 1.552,
+    "total_control_mbps": 3.088
+  },
+  "uncompressed_streams": {
+    "d405_640x480_30_raw": {
+      "label": "D405 640×480 @ 30 FPS (原始 Z16+RGB24)",
+      "width": 640,
+      "height": 480,
+      "fps": 30,
+      "depth_z16_raw_mbps": 147.456,
+      "rgb24_raw_mbps": 221.184,
+      "total_raw_mbps": 368.64,
+      "depth_wire_mbps": 155.761,
+      "rgb_wire_mbps": 233.641,
+      "total_wire_mbps": 389.401,
+      "total_with_ctrl_wire_mbps": 392.489
+    },
+    "d405_1280x720_30_raw": {
+      "label": "D405 1280×720 @ 30 FPS (原始 Z16+RGB24)",
+      "width": 1280,
+      "height": 720,
+      "fps": 30,
+      "depth_z16_raw_mbps": 442.368,
+      "rgb24_raw_mbps": 663.552,
+      "total_raw_mbps": 1105.92,
+      "depth_wire_mbps": 467.282,
+      "rgb_wire_mbps": 700.922,
+      "total_wire_mbps": 1168.204,
+      "total_with_ctrl_wire_mbps": 1171.292
+    },
+    "d405_640x480_90_raw": {
+      "label": "D405 640×480 @ 90 FPS (原始 Z16+RGB24)",
+      "width": 640,
+      "height": 480,
+      "fps": 90,
+      "depth_z16_raw_mbps": 442.368,
+      "rgb24_raw_mbps": 663.552,
+      "total_raw_mbps": 1105.92,
+      "depth_wire_mbps": 467.282,
+      "rgb_wire_mbps": 700.922,
+      "total_wire_mbps": 1168.204,
+      "total_with_ctrl_wire_mbps": 1171.292
+    },
+    "d405_1280x720_30_yuy2": {
+      "label": "D405 1280×720 @ 30 FPS (Z16+YUY2 16bpp)",
+      "width": 1280,
+      "height": 720,
+      "fps": 30,
+      "depth_z16_raw_mbps": 442.368,
+      "rgb24_raw_mbps": 442.368,
+      "total_raw_mbps": 884.736,
+      "depth_wire_mbps": 467.282,
+      "rgb_wire_mbps": 467.282,
+      "total_wire_mbps": 934.563,
+      "total_with_ctrl_wire_mbps": 937.651
+    }
+  },
+  "compressed_streams": {
+    "640x480_30_rvl3x_h265": {
+      "label": "640×480 @ 30 (RVL 3× + H.265 4 Mbps)",
+      "rvl_ratio": 3.0,
+      "depth_payload_mbps": 49.152,
+      "rgb_payload_mbps": 4.0,
+      "encode_latency_ms": "10–20",
+      "total_payload_mbps": 53.152,
+      "depth_wire_mbps": 51.92,
+      "rgb_wire_mbps": 4.225,
+      "total_wire_mbps": 56.145,
+      "total_with_ctrl_wire_mbps": 59.233
+    },
+    "640x480_30_rvl35x_h265": {
+      "label": "640×480 @ 30 (RVL 3.5× + H.265 4 Mbps)",
+      "rvl_ratio": 3.5,
+      "depth_payload_mbps": 42.13,
+      "rgb_payload_mbps": 4.0,
+      "encode_latency_ms": "10–20",
+      "total_payload_mbps": 46.13,
+      "depth_wire_mbps": 44.503,
+      "rgb_wire_mbps": 4.225,
+      "total_wire_mbps": 48.728,
+      "total_with_ctrl_wire_mbps": 51.816
+    },
+    "1280x720_30_rvl3x_h265": {
+      "label": "1280×720 @ 30 (RVL 3× + H.265 10 Mbps)",
+      "rvl_ratio": 3.0,
+      "depth_payload_mbps": 147.456,
+      "rgb_payload_mbps": 10.0,
+      "encode_latency_ms": "15–30",
+      "total_payload_mbps": 157.456,
+      "depth_wire_mbps": 155.761,
+      "rgb_wire_mbps": 10.563,
+      "total_wire_mbps": 166.324,
+      "total_with_ctrl_wire_mbps": 169.412
+    },
+    "1280x720_30_rvl_h265_full": {
+      "label": "1280×720 @ 30 (H.265 10 + Z16无损PNG/zstd≈2.5×)",
+      "rvl_ratio": 2.5,
+      "depth_payload_mbps": 176.947,
+      "rgb_payload_mbps": 10.0,
+      "encode_latency_ms": "20–35",
+      "total_payload_mbps": 186.947,
+      "depth_wire_mbps": 186.912,
+      "rgb_wire_mbps": 10.563,
+      "total_wire_mbps": 197.476,
+      "total_with_ctrl_wire_mbps": 200.564
+    }
+  },
+  "architectures": [
+    {
+      "id": "A_100BASE_FX_raw",
+      "name": "方案 A：单路 100BASE-FX（无压缩直传）",
+      "link_capacity_mbps": 100.0,
+      "modes": {
+        "640x480_30": {
+          "depth_mbps": 155.761,
+          "rgb_mbps": 233.641,
+          "ctrl_mbps": 3.088,
+          "total_mbps": 392.489,
+          "utilization_pct": 392.5,
+          "margin_pct": -292.5,
+          "feasible": false
+        },
+        "1280x720_30": {
+          "depth_mbps": 467.282,
+          "rgb_mbps": 700.922,
+          "ctrl_mbps": 3.088,
+          "total_mbps": 1171.292,
+          "utilization_pct": 1171.3,
+          "margin_pct": -1071.3,
+          "feasible": false
+        }
+      },
+      "hol_jitter_us": 123.0,
+      "extra_bom_usd_est": "基准（$0 增量；单模 FO285×3 ≈ $6k–15k 总成）",
+      "verdict": "完全不可行：640×480 溢出 3.92×，1280×720 溢出 11.71×，且队头阻塞抖动达 123 µs"
+    },
+    {
+      "id": "B_100BASE_FX_compressed",
+      "name": "方案 B：单路 100BASE-FX + 腕部压缩 (H.265 + RVL)",
+      "link_capacity_mbps": 100.0,
+      "modes": {
+        "640x480_30": {
+          "depth_mbps": 51.92,
+          "rgb_mbps": 4.225,
+          "ctrl_mbps": 3.088,
+          "total_mbps": 59.233,
+          "utilization_pct": 59.2,
+          "margin_pct": 40.8,
+          "feasible": true
+        },
+        "1280x720_30": {
+          "depth_mbps": 155.761,
+          "rgb_mbps": 10.563,
+          "ctrl_mbps": 3.088,
+          "total_mbps": 169.412,
+          "utilization_pct": 169.4,
+          "margin_pct": -69.4,
+          "feasible": false
+        }
+      },
+      "hol_jitter_us": 123.0,
+      "extra_bom_usd_est": "+$80–$180（腕部编码 SoM 约 40–60 g / 3–5 W 发热）",
+      "verdict": "仅 640×480 可行（占用 59.2% / 余量 40.8%）；1280×720 仍超限 68.8%，且需 TSN 抢占隔离"
+    },
+    {
+      "id": "C_1000BASE_dedicated",
+      "name": "方案 C：专用千兆光路 (1000BASE-BX WDM / 双通道 FORJ)",
+      "link_capacity_mbps": 1000.0,
+      "modes": {
+        "640x480_30_raw": {
+          "depth_mbps": 155.761,
+          "rgb_mbps": 233.641,
+          "ctrl_mbps": 0.0,
+          "total_mbps": 389.401,
+          "utilization_pct": 38.9,
+          "margin_pct": 61.1,
+          "feasible": true
+        },
+        "1280x720_30_rvl3x_h265": {
+          "depth_mbps": 155.761,
+          "rgb_mbps": 10.563,
+          "ctrl_mbps": 0.0,
+          "total_mbps": 166.324,
+          "utilization_pct": 16.6,
+          "margin_pct": 83.4,
+          "feasible": true
+        },
+        "1280x720_30_yuy2_raw": {
+          "depth_mbps": 467.282,
+          "rgb_mbps": 467.282,
+          "ctrl_mbps": 0.0,
+          "total_mbps": 934.563,
+          "utilization_pct": 93.5,
+          "margin_pct": 6.5,
+          "feasible": true
+        },
+        "1280x720_30_rgb24_raw": {
+          "depth_mbps": 467.282,
+          "rgb_mbps": 700.922,
+          "ctrl_mbps": 0.0,
+          "total_mbps": 1168.204,
+          "utilization_pct": 116.8,
+          "margin_pct": -16.8,
+          "feasible": false
+        }
+      },
+      "hol_jitter_us": 0.0,
+      "hol_jitter_if_shared_us": 12.3,
+      "extra_bom_usd_est": "WDM 单芯 BiDi SFP (1000BASE-BX, 1310/1550 nm): +$150–$350/轴；或双通道 FORJ (如 Princetel MJ2): +$1,500–$3,000/轴且 Ø20×65 mm 难装入 J5",
+      "verdict": "强烈推荐：单芯 SM FO285 + WDM 复用（100BASE-FX 控线 + 1000BASE-BX 视频隔离），640×480 原始仅占 38.9%、1280×720 RVL+H.265 仅占 16.6%；注意 1280×720 RGB24 原始 (1,168.2 Mbps) 仍超 1 Gbps！"
+    }
+  ],
+  "key_findings": [
+    "Raw D405 640x480@30 (Z16+RGB24) = 368.640 Mbps payload / 389.401 Mbps wire.",
+    "Raw D405 1280x720@30 (Z16+RGB24) = 1105.920 Mbps payload / 1168.204 Mbps wire (EXCEEDS even 1000BASE-LX/SX by 168.2 Mbps!).",
+    "100BASE-FX + RVL(3x) + H.265(4 Mbps) at 640x480@30 + 1 kHz EtherCAT = 59.233 Mbps (59.2% util), still fails at 1280x720@30 (169.412 Mbps).",
+    "WDM passive BiDi over a single-channel SM FORJ (e.g., Moog FO285 Ø9.4×26 mm) isolates 100M EtherCAT from 1000BASE-BX video at +$150–$350/axis without dual-channel FORJ bulk."
+  ]
+}

@@ -1,0 +1,244 @@
+{
+  "link0_base": {
+    "mass": 1.65,
+    "com": [
+      0.0,
+      0.0,
+      0.044
+    ],
+    "inertia_full": [
+      0.003975,
+      0.003975,
+      0.005821,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "meshes": [
+      "link0_base__mat_ceramic.obj",
+      "link0_base__mat_charcoal.obj",
+      "link0_base__mat_dw_blue.obj",
+      "link0_base__mat_titanium.obj",
+      "link0_base__scene_steel.obj"
+    ]
+  },
+  "link1_shoulder": {
+    "mass": 1.8,
+    "com": [
+      0.0,
+      0.0,
+      0.08
+    ],
+    "inertia_full": [
+      0.00578,
+      0.00578,
+      0.003686,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "meshes": [
+      "link1_shoulder__mat_ceramic.obj",
+      "link1_shoulder__mat_charcoal.obj",
+      "link1_shoulder__mat_dw_blue.obj",
+      "link1_shoulder__mat_titanium.obj"
+    ]
+  },
+  "link2_arm_root": {
+    "mass": 1.85,
+    "com": [
+      0.0,
+      0.0,
+      0.06
+    ],
+    "inertia_full": [
+      0.00526,
+      0.00526,
+      0.003112,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "meshes": [
+      "link2_arm_root__mat_ceramic.obj",
+      "link2_arm_root__mat_charcoal.obj",
+      "link2_arm_root__mat_titanium.obj"
+    ]
+  },
+  "link3_upper_arm": {
+    "mass": 1.32,
+    "com": [
+      0.0,
+      0.0,
+      0.095
+    ],
+    "inertia_full": [
+      0.006867,
+      0.006867,
+      0.001585,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "meshes": [
+      "link3_upper_arm__mat_carbon.obj",
+      "link3_upper_arm__mat_charcoal.obj",
+      "link3_upper_arm__mat_dw_blue.obj",
+      "link3_upper_arm__mat_titanium.obj"
+    ]
+  },
+  "link4_elbow": {
+    "mass": 1.24,
+    "com": [
+      0.0,
+      0.0,
+      0.055
+    ],
+    "inertia_full": [
+      0.002917,
+      0.002917,
+      0.001489,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "meshes": [
+      "link4_elbow__mat_ceramic.obj",
+      "link4_elbow__mat_charcoal.obj",
+      "link4_elbow__mat_titanium.obj"
+    ]
+  },
+  "link5_forearm": {
+    "mass": 0.92,
+    "com": [
+      0.0,
+      0.0,
+      0.092
+    ],
+    "inertia_full": [
+      0.004231,
+      0.004231,
+      0.0007,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "meshes": [
+      "link5_forearm__mat_carbon.obj",
+      "link5_forearm__mat_charcoal.obj",
+      "link5_forearm__mat_titanium.obj"
+    ]
+  },
+  "link6_wrist": {
+    "mass": 0.78,
+    "com": [
+      0.008,
+      0.0,
+      0.032
+    ],
+    "inertia_full": [
+      0.000556,
+      0.000556,
+      0.000563,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "meshes": [
+      "link6_wrist__mat_ceramic.obj",
+      "link6_wrist__mat_charcoal.obj",
+      "link6_wrist__mat_dw_blue.obj",
+      "link6_wrist__mat_ir_lens.obj",
+      "link6_wrist__mat_lens.obj",
+      "link6_wrist__mat_titanium.obj"
+    ]
+  },
+  "link7_flange": {
+    "mass": 0.56,
+    "com": [
+      0.0,
+      0.0,
+      0.018
+    ],
+    "inertia_full": [
+      0.000201,
+      0.000201,
+      0.000287,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "meshes": [
+      "link7_flange__mat_charcoal.obj",
+      "link7_flange__mat_dw_blue.obj",
+      "link7_flange__mat_gold.obj",
+      "link7_flange__mat_titanium.obj"
+    ]
+  },
+  "gripper_base": {
+    "mass": 0.54,
+    "com": [
+      0.0,
+      0.0,
+      0.028
+    ],
+    "inertia_full": [
+      0.000365,
+      0.000365,
+      0.000523,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "meshes": [
+      "gripper_base__mat_ceramic.obj",
+      "gripper_base__mat_charcoal.obj",
+      "gripper_base__mat_dw_blue.obj",
+      "gripper_base__mat_titanium.obj"
+    ]
+  },
+  "left_finger": {
+    "mass": 0.06,
+    "com": [
+      0.0,
+      0.0,
+      0.03
+    ],
+    "inertia_full": [
+      2e-05,
+      2e-05,
+      6e-06,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "meshes": [
+      "left_finger__mat_charcoal.obj",
+      "left_finger__mat_dw_blue.obj",
+      "left_finger__mat_silicone.obj",
+      "left_finger__mat_titanium.obj"
+    ]
+  },
+  "right_finger": {
+    "mass": 0.06,
+    "com": [
+      0.0,
+      0.0,
+      0.03
+    ],
+    "inertia_full": [
+      2e-05,
+      2e-05,
+      6e-06,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "meshes": [
+      "right_finger__mat_charcoal.obj",
+      "right_finger__mat_dw_blue.obj",
+      "right_finger__mat_silicone.obj",
+      "right_finger__mat_titanium.obj"
+    ]
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "mujoco_version": "4.0.1",
+  "gravcomp_anywhere": false,
+  "object_weld_or_attach_constraints": false,
+  "task_a_bimanual_twist": {
+    "scene_xml_source": "ee_arm7_pro_bimanual.xml + third_party/dexagent_bottle/bottle.xml (MIT) + LIBERO (MIT)",
+    "patched_temp_xml": "renders/_tasks_bimanual.xml",
+    "tested_bottle_joint": "freejoint barrel + independent freejoint cap + 5.5 mm/turn helical thread (bottle_engaged released after unscrew!)",
+    "gravcomp_enabled": false,
+    "equality_constraints": [
+      "L_grip_couple",
+      "R_grip_couple",
+      "bottle_thread",
+      "bottle_engaged"
+    ],
+    "robot_to_object_welds": false,
+    "ik_error_mm_L_grasp": 0.011,
+    "ik_error_mm_R_grasp": 0.006,
+    "bottle_yaw_unscrewed_deg": 1002.9,
+    "helical_thread_lift_mm": 15.31,
+    "cap_detached": true,
+    "cap_total_lift_mm": 67.5,
+    "left_normal_force_N_mean_twist": 27.36,
+    "right_cap_normal_force_N_mean_twist": 32.12,
+    "bottle_drift_mm_max": 1.29,
+    "bottle_yaw_drift_deg_max": 0.36,
+    "bottle_tilt_deg_max": 2.37,
+    "peak_ctrl_torque_Nm_L": [
+      6.99,
+      21.47,
+      5.47,
+      5.57,
+      1.74,
+      2.86,
+      0.29
+    ],
+    "peak_ctrl_torque_Nm_R": [
+      4.29,
+      29.99,
+      14.35,
+      8.68,
+      1.76,
+      2.25,
+      1.15
+    ],
+    "min_inter_arm_clearance_mm": 43.6,
+    "composite_image": "renders/task_bimanual_twist_sheet.png",
+    "success": true
+  },
+  "task_b_drawer_pull": {
+    "scene_xml_source": "ee_arm7_pro.xml + third_party/libero_wooden_cabinet/wooden_cabinet.xml (MIT License)",
+    "patched_temp_xml": "renders/_tasks_drawer.xml",
+    "handle_clearance_note": "Official LIBERO top handle bar (y=0.3384, back 0.3466) vs drawer front face (y=0.3620) -> 15.4 mm clear finger gap; vertical top/bottom clamp with ZERO clipping",
+    "front_face_collision_steps": 0,
+    "gravcomp_enabled": false,
+    "equality_constraints": [
+      "grip_couple"
+    ],
+    "ik_error_mm_pre": 0.004,
+    "ik_error_mm_grasp": 0.004,
+    "ik_error_mm_pull_max": 0.003,
+    "drawer_travel_m": 0.0891,
+    "drawer_travel_mm": 89.1,
+    "max_handle_normal_force_N": 29.3,
+    "mean_pull_normal_force_N": 29.26,
+    "pull_force_est_N_mean": 0.919,
+    "pull_force_est_N_peak": 1.957,
+    "peak_ctrl_torque_Nm": [
+      7.16,
+      22.42,
+      2.71,
+      6.09,
+      1.24,
+      2.87,
+      0.12
+    ],
+    "composite_image": "renders/task_drawer_pull_sheet.png",
+    "success": true
+  }
+}

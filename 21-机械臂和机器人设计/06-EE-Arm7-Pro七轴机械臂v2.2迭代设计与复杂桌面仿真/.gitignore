@@ -1,0 +1,5 @@
+# ignore local caches and temporary simulation binaries
+__pycache__/
+*.blend
+*.blend1
+renders/_tasks_*.xml

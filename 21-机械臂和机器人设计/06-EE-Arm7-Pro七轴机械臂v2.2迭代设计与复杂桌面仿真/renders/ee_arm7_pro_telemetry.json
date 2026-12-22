@@ -1,0 +1,30 @@
+{
+  "model": "EE-Arm7 Pro (v2.3 - 860mm flange / 975mm TCP)",
+  "mujoco_version": "4.0.1",
+  "gravcomp_enabled": false,
+  "bare_plus_cam_plus_gripper_kg": 10.78,
+  "kinematic_attach": false,
+  "continuous_unlimited_joints": [
+    "j1",
+    "j3",
+    "j5",
+    "j7"
+  ],
+  "peak_ctrl_torque_Nm": [
+    17.37,
+    31.01,
+    17.51,
+    5.53,
+    2.26,
+    2.3,
+    0.79
+  ],
+  "max_normal_force_left_N": 19.96,
+  "max_normal_force_right_N": 21.21,
+  "min_carry_normal_force_N": 16.03,
+  "carry_samples": 185,
+  "max_lift_height_m": 0.1809,
+  "place_error_mm": 1.8,
+  "bimanual_400mm_min_clearance_mm": 134.5,
+  "success": true
+}
