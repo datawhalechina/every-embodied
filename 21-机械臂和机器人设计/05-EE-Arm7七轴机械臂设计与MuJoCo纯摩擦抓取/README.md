@@ -11,7 +11,7 @@
 ## 目录结构
 
 - `design_ee_arm7_blender.py`：Blender `bpy` / `bmesh` 参数化建模脚本，生成 10 个运动连杆、分材质 `.obj` 网格、`.blend` 源工程并自动执行四面体有向体积积分惯量审计（验证对称正定与主惯量三角不等式 $I_1 + I_2 > I_3$）。
-- `ee_arm7.blend`、`meshes/*.obj`、`ee_arm7_inertia.json`：已导出的 Blender 源工程、分材质网格与惯量审计数据。
+- `meshes/*.obj`、`ee_arm7_inertia.json`：已导出的分材质网格与惯量审计数据（`.blend` 源工程受仓库 `.gitignore` 规则限制未入库，运行 `design_ee_arm7_blender.py` 即可在本地重新生成 `ee_arm7.blend`）。
 - `build_ee_arm7_mjcf.py`、`ee_arm7.xml`：生成并保存 MuJoCo MJCF 模型（`nq=16, nv=15, nu=9`，椭圆摩擦锥 `cone="elliptic"`、`condim="4"`）。
 - `hello_ee_arm7_mujoco.py`：七轴零空间逆运动学、五次多项式平滑轨迹与纯摩擦抓取闭环脚本。
 - `renders/`：Blender 渲染图、6 帧 MuJoCo 关键帧（`pick_1_pre.png` ~ `pick_6_retreat.png`）与实测遥测 `ee_arm7_telemetry.json`。

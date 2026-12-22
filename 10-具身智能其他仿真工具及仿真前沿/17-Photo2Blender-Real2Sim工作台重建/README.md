@@ -19,7 +19,7 @@
 - `ref_photo_workbench.png`：16:9 原创参考输入照片。
 - `reconstruct_workbench_blender.py`：Blender `bpy` 场景重建、材质/光照配置与 Cycles 渲染脚本（内置 `dashboard.png` 生成逻辑）。
 - `dashboard.png`：显示器屏幕使用的 `2400×1440` 程序化图表 UI 贴图。
-- `workbench_real2sim.blend`：完整可编辑的 Blender 5.3.1 三维场景源文件。
+- `workbench_real2sim.blend`（本地生成）：受仓库 `.gitignore` 规则（忽略 `*.blend`）限制未入库，运行上方脚本即可在本地生成完整可编辑的 Blender 5.3.1 源文件。
 - `renders/`：`blender_clay.png`（暖灰白模）、`blender_cycles.png`（Cycles CPU 96-SPP 降噪 AgX 渲染）与 `blender_overview.png`（高机位反视角三维校验）。
 
 ## 复现方式
