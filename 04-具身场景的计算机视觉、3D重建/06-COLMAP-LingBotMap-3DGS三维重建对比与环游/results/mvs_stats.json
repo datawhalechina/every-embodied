@@ -1,0 +1,9 @@
+{
+  "method": "COLMAP SfM poses + Plane-Sweep ZNCC MVS (geometric fusion >=3 views)",
+  "num_views": 36,
+  "num_depth_planes": 112,
+  "raw_fused_points": 3811929,
+  "voxel_dedup_points": 2735117,
+  "time_sweep_s": 8.06,
+  "time_total_s": 11.8
+}

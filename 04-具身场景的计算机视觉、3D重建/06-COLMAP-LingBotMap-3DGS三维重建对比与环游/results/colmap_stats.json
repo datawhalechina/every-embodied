@@ -1,0 +1,19 @@
+{
+  "pycolmap_version": "4.2.1",
+  "num_images_total": 36,
+  "num_images_registered": 36,
+  "num_points3d": 2482,
+  "mean_reproj_error_px": 0.6993510723114014,
+  "median_reproj_error_px": 0.4902849495410919,
+  "time_extract_s": 0.53,
+  "time_match_s": 0.26,
+  "time_mapping_s": 1.69,
+  "time_total_s": 2.47,
+  "camera_model": "CameraModelId.PINHOLE",
+  "camera_params": [
+    724.8347893068652,
+    719.2529600957045,
+    320.0,
+    180.0
+  ]
+}

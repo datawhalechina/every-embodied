@@ -1,0 +1,13 @@
+{
+  "model": "lingbot-map-long.pt (GCTStream)",
+  "num_frames": 36,
+  "input_res": [
+    518,
+    294
+  ],
+  "infer_time_s": 2.62,
+  "infer_fps": 13.75,
+  "total_valid_points": 3015384,
+  "saved_points": 350000,
+  "conf_p25_threshold": 24.852
+}
