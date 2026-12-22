@@ -1,0 +1,287 @@
+{
+  "link0_base": {
+    "mass": 2.8,
+    "volume_cm3": 2173.8,
+    "com": [
+      0.0,
+      0.0,
+      0.046437
+    ],
+    "inertia_full": [
+      0.00747717,
+      0.00747717,
+      0.00918221,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "principal": [
+      0.00747717,
+      0.00747717,
+      0.00918221
+    ],
+    "tri_ineq_margin": 0.00577214,
+    "meshes": [
+      "link0_base__mat_charcoal.obj",
+      "link0_base__mat_ceramic.obj",
+      "link0_base__mat_dw_blue.obj",
+      "link0_base__mat_titanium.obj"
+    ]
+  },
+  "link1_shoulder": {
+    "mass": 2.3,
+    "volume_cm3": 2811.59,
+    "com": [
+      0.0,
+      0.0,
+      0.105349
+    ],
+    "inertia_full": [
+      0.00910312,
+      0.00834331,
+      0.00429832,
+      -0.0,
+      -0.0,
+      0.0
+    ],
+    "principal": [
+      0.00429832,
+      0.00834331,
+      0.00910312
+    ],
+    "tri_ineq_margin": 0.00353851,
+    "meshes": [
+      "link1_shoulder__mat_charcoal.obj",
+      "link1_shoulder__mat_ceramic.obj",
+      "link1_shoulder__mat_titanium.obj",
+      "link1_shoulder__mat_dw_blue.obj"
+    ]
+  },
+  "link2_arm_root": {
+    "mass": 1.9,
+    "volume_cm3": 1617.9,
+    "com": [
+      0.0,
+      -0.0,
+      0.073411
+    ],
+    "inertia_full": [
+      0.00666184,
+      0.00514032,
+      0.00389473,
+      -0.0,
+      0.0,
+      -0.0
+    ],
+    "principal": [
+      0.00389473,
+      0.00514032,
+      0.00666184
+    ],
+    "tri_ineq_margin": 0.00237322,
+    "meshes": [
+      "link2_arm_root__mat_ceramic.obj",
+      "link2_arm_root__mat_titanium.obj",
+      "link2_arm_root__mat_charcoal.obj"
+    ]
+  },
+  "link3_upper_arm": {
+    "mass": 1.8,
+    "volume_cm3": 2047.76,
+    "com": [
+      -0.0,
+      0.0,
+      0.1184
+    ],
+    "inertia_full": [
+      0.00836695,
+      0.00794019,
+      0.00235372,
+      0.0,
+      -0.0,
+      -0.0
+    ],
+    "principal": [
+      0.00235372,
+      0.00794019,
+      0.00836695
+    ],
+    "tri_ineq_margin": 0.00192696,
+    "meshes": [
+      "link3_upper_arm__mat_charcoal.obj",
+      "link3_upper_arm__mat_ceramic.obj",
+      "link3_upper_arm__mat_titanium.obj",
+      "link3_upper_arm__mat_dw_blue.obj"
+    ]
+  },
+  "link4_elbow": {
+    "mass": 1.4,
+    "volume_cm3": 1068.47,
+    "com": [
+      0.0,
+      -0.0,
+      0.065238
+    ],
+    "inertia_full": [
+      0.00376772,
+      0.00293979,
+      0.00211456,
+      0.0,
+      0.0,
+      -0.0
+    ],
+    "principal": [
+      0.00211456,
+      0.00293979,
+      0.00376772
+    ],
+    "tri_ineq_margin": 0.00128664,
+    "meshes": [
+      "link4_elbow__mat_ceramic.obj",
+      "link4_elbow__mat_titanium.obj",
+      "link4_elbow__mat_charcoal.obj"
+    ]
+  },
+  "link5_forearm": {
+    "mass": 1.2,
+    "volume_cm3": 1138.25,
+    "com": [
+      -0.0,
+      0.0,
+      0.100509
+    ],
+    "inertia_full": [
+      0.00436036,
+      0.00420855,
+      0.0010372,
+      0.0,
+      0.0,
+      -0.0
+    ],
+    "principal": [
+      0.0010372,
+      0.00420855,
+      0.00436036
+    ],
+    "tri_ineq_margin": 0.00088538,
+    "meshes": [
+      "link5_forearm__mat_charcoal.obj",
+      "link5_forearm__mat_ceramic.obj",
+      "link5_forearm__mat_titanium.obj",
+      "link5_forearm__mat_dw_blue.obj"
+    ]
+  },
+  "link6_wrist": {
+    "mass": 0.8,
+    "volume_cm3": 349.54,
+    "com": [
+      0.0,
+      0.0,
+      0.038851
+    ],
+    "inertia_full": [
+      0.00087976,
+      0.00056346,
+      0.00077906,
+      -0.0,
+      -0.0,
+      0.0
+    ],
+    "principal": [
+      0.00056346,
+      0.00077906,
+      0.00087976
+    ],
+    "tri_ineq_margin": 0.00046276,
+    "meshes": [
+      "link6_wrist__mat_ceramic.obj"
+    ]
+  },
+  "link7_flange": {
+    "mass": 0.95,
+    "volume_cm3": 601.36,
+    "com": [
+      0.0,
+      -0.0,
+      0.063739
+    ],
+    "inertia_full": [
+      0.00156789,
+      0.00095061,
+      0.00105213,
+      -0.0,
+      0.0,
+      -0.0
+    ],
+    "principal": [
+      0.00095061,
+      0.00105213,
+      0.00156789
+    ],
+    "tri_ineq_margin": 0.00043485,
+    "meshes": [
+      "link7_flange__mat_charcoal.obj",
+      "link7_flange__mat_dw_blue.obj",
+      "link7_flange__mat_titanium.obj",
+      "link7_flange__mat_ceramic.obj"
+    ]
+  },
+  "left_finger": {
+    "mass": 0.09,
+    "volume_cm3": 52.87,
+    "com": [
+      0.0,
+      0.010507,
+      0.030769
+    ],
+    "inertia_full": [
+      4.926e-05,
+      5.268e-05,
+      8.4e-06,
+      0.0,
+      0.0,
+      2.07e-06
+    ],
+    "principal": [
+      8.3e-06,
+      4.926e-05,
+      5.278e-05
+    ],
+    "tri_ineq_margin": 4.78e-06,
+    "meshes": [
+      "left_finger__mat_titanium.obj",
+      "left_finger__mat_charcoal.obj",
+      "left_finger__mat_silicone.obj",
+      "left_finger__mat_dw_blue.obj"
+    ]
+  },
+  "right_finger": {
+    "mass": 0.09,
+    "volume_cm3": 52.87,
+    "com": [
+      -0.0,
+      -0.010507,
+      0.030769
+    ],
+    "inertia_full": [
+      4.926e-05,
+      5.268e-05,
+      8.4e-06,
+      -0.0,
+      0.0,
+      -2.07e-06
+    ],
+    "principal": [
+      8.3e-06,
+      4.926e-05,
+      5.278e-05
+    ],
+    "tri_ineq_margin": 4.78e-06,
+    "meshes": [
+      "right_finger__mat_titanium.obj",
+      "right_finger__mat_charcoal.obj",
+      "right_finger__mat_silicone.obj",
+      "right_finger__mat_dw_blue.obj"
+    ]
+  }
+}

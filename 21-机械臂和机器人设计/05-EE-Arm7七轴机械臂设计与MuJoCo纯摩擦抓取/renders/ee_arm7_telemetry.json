@@ -1,0 +1,119 @@
+{
+  "mujoco_version": "4.0.1",
+  "nq": 16,
+  "nv": 15,
+  "cube_start": [
+    0.39,
+    -0.18,
+    0.021989518142740562
+  ],
+  "place_xy": [
+    0.36,
+    0.22
+  ],
+  "kinematic_attach": false,
+  "frames": {
+    "pick_1_pre": {
+      "cube_pos": [
+        0.39,
+        -0.18,
+        0.022
+      ],
+      "normal_L_N": 0.0,
+      "normal_R_N": 0.0,
+      "tangent_L_N": 0.0,
+      "tangent_R_N": 0.0,
+      "contacts_LR": [
+        0,
+        0
+      ]
+    },
+    "pick_2_grasp": {
+      "cube_pos": [
+        0.39,
+        -0.18,
+        0.022
+      ],
+      "normal_L_N": 0.0,
+      "normal_R_N": 0.0,
+      "tangent_L_N": 0.0,
+      "tangent_R_N": 0.0,
+      "contacts_LR": [
+        0,
+        0
+      ]
+    },
+    "pick_3_close": {
+      "cube_pos": [
+        0.39,
+        -0.18,
+        0.022
+      ],
+      "normal_L_N": 5.146,
+      "normal_R_N": 5.005,
+      "tangent_L_N": 0.415,
+      "tangent_R_N": 0.554,
+      "contacts_LR": [
+        4,
+        4
+      ]
+    },
+    "pick_4_transit": {
+      "cube_pos": [
+        0.4268,
+        0.0125,
+        0.1739
+      ],
+      "normal_L_N": 5.006,
+      "normal_R_N": 5.17,
+      "tangent_L_N": 0.457,
+      "tangent_R_N": 0.909,
+      "contacts_LR": [
+        4,
+        4
+      ]
+    },
+    "pick_5_settle": {
+      "cube_pos": [
+        0.3609,
+        0.2184,
+        0.022
+      ],
+      "normal_L_N": 0.0,
+      "normal_R_N": 0.0,
+      "tangent_L_N": 0.0,
+      "tangent_R_N": 0.0,
+      "contacts_LR": [
+        0,
+        0
+      ]
+    },
+    "pick_6_retreat": {
+      "cube_pos": [
+        0.3609,
+        0.2184,
+        0.022
+      ],
+      "normal_L_N": 0.0,
+      "normal_R_N": 0.0,
+      "tangent_L_N": 0.0,
+      "tangent_R_N": 0.0,
+      "contacts_LR": [
+        0,
+        0
+      ]
+    }
+  },
+  "max_normal_force_left_N": 5.183858926496869,
+  "max_normal_force_right_N": 5.170679067385021,
+  "max_cube_z_m": 0.17554143911306924,
+  "min_lift_normal_N": 4.866171858785838,
+  "cube_end": [
+    0.3609,
+    0.2184,
+    0.022
+  ],
+  "place_xy_error_mm": 1.82,
+  "success": true,
+  "carry_samples": 154
+}

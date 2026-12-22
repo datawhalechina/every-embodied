@@ -4,6 +4,8 @@
 
 ## 入口文档
 
+- [Photo-to-Blender Real-to-Sim 工作台重建](17-Photo2Blender-Real2Sim工作台重建/README.md) - 从原创工作台参考照片出发，用 `GPT-6.3 Astra` 编写 Blender 5.3.1 脚本重建 376 对象、20.2 万三角面的可编辑三维场景（《动手学具身智能》第 3 章配套）。
+
 - [Isaac Lab 3.0 多后端与柔体操作](16-IsaacLab3多后端与柔体操作/README.md) - 了解多后端仿真、网线插拔与抽桌布官方示例、视频和运行入口。
 
 - [MuJoCo Roadster 特技仿真](15-MuJoCo-Roadster特技仿真/README.md) - 理解喷气飞行轨迹优化、LQR 姿态修正与 MPC 着陆控制。
