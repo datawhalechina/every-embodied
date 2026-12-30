@@ -80,6 +80,7 @@ app.get("/files/*", (request, response, next) => {
 });
 
 app.use("/vendor/katex", express.static(path.join(repoRoot, "node_modules", "katex", "dist")));
+app.use("/vendor/mermaid", express.static(path.join(repoRoot, "node_modules", "mermaid", "dist")));
 app.use(express.static(publicRoot));
 
 app.get("*", (_request, response) => {
