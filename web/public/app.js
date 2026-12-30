@@ -7,6 +7,9 @@ const state = {
   homeTypingTimer: null,
   topicPromise: null,
   topicView: null,
+  mermaidPromise: null,
+  mermaidSeq: 0,
+  docRenderToken: 0,
 };
 
 const els = {
@@ -824,6 +827,7 @@ function scrollToAnchor(anchor) {
 }
 
 function showHome(anchor = "") {
+  state.docRenderToken += 1;
   state.currentDoc = null;
   setMode("home");
   closeSidebar();
@@ -857,6 +861,7 @@ async function ensureTopics() {
 }
 
 async function showTopics(id = "", anchor = "") {
+  state.docRenderToken += 1;
   state.currentDoc = null;
   stopHomeTitleTyping();
   setHomeTitleText();
@@ -878,14 +883,126 @@ async function showTopics(id = "", anchor = "") {
   }
 }
 
+
+function findMermaidBlocks(root) {
+  return [...root.querySelectorAll("pre > code")].filter((codeEl) =>
+    [...codeEl.classList].some((cls) => /^language-mermaid$/i.test(cls)),
+  );
+}
+
+function loadMermaid() {
+  if (!state.mermaidPromise) {
+    state.mermaidPromise = new Promise((resolve, reject) => {
+      if (globalThis.mermaid) {
+        resolve(globalThis.mermaid);
+        return;
+      }
+      const script = document.createElement("script");
+      script.src = "./vendor/mermaid/mermaid.min.js";
+      script.async = true;
+      script.onload = () => {
+        if (!globalThis.mermaid) {
+          reject(new Error("Mermaid script loaded without exposing globalThis.mermaid"));
+          return;
+        }
+        globalThis.mermaid.initialize({
+          startOnLoad: false,
+          securityLevel: "strict",
+          theme: "neutral",
+          flowchart: { htmlLabels: true },
+        });
+        resolve(globalThis.mermaid);
+      };
+      script.onerror = () => reject(new Error("Failed to load ./vendor/mermaid/mermaid.min.js"));
+      document.head.appendChild(script);
+    }).catch((error) => {
+      state.mermaidPromise = null;
+      throw error;
+    });
+  }
+  return state.mermaidPromise;
+}
+
+function showMermaidError(pre, error) {
+  if (pre.dataset.mermaidState === "error") return;
+  pre.dataset.mermaidState = "error";
+  const note = document.createElement("p");
+  note.className = "mermaid-error";
+  const detail = error && error.message ? String(error.message).split("\n")[0].slice(0, 120) : "语法或渲染错误";
+  note.textContent = `Mermaid 图表渲染失败，已保留源码（${detail}）`;
+  pre.parentNode?.insertBefore(note, pre);
+}
+
+async function renderSingleMermaid(codeEl, mermaid, renderToken) {
+  const pre = codeEl.parentElement;
+  if (!pre || !pre.isConnected) return;
+  if (pre.dataset.mermaidState === "done" || pre.dataset.mermaidState === "rendering") return;
+  if (renderToken !== state.docRenderToken) return;
+
+  const closedDetails = pre.closest("details:not([open])");
+  if (closedDetails) {
+    if (pre.dataset.mermaidState === "deferred") return;
+    pre.dataset.mermaidState = "deferred";
+    closedDetails.addEventListener(
+      "toggle",
+      () => {
+        if (!closedDetails.open || renderToken !== state.docRenderToken || !pre.isConnected) return;
+        pre.dataset.mermaidState = "";
+        renderSingleMermaid(codeEl, mermaid, renderToken);
+      },
+      { once: true },
+    );
+    return;
+  }
+
+  pre.dataset.mermaidState = "rendering";
+  const source = codeEl.textContent || "";
+  const id = `ee-mermaid-${++state.mermaidSeq}`;
+  try {
+    const { svg, bindFunctions } = await mermaid.render(id, source);
+    if (renderToken !== state.docRenderToken || !pre.isConnected) return;
+    const wrapper = document.createElement("figure");
+    wrapper.className = "mermaid-diagram";
+    wrapper.innerHTML = svg;
+    pre.replaceWith(wrapper);
+    if (typeof bindFunctions === "function") bindFunctions(wrapper);
+  } catch (error) {
+    document.getElementById(`d${id}`)?.remove();
+    if (renderToken === state.docRenderToken && pre.isConnected) {
+      showMermaidError(pre, error);
+    }
+  }
+}
+
+async function renderMermaidBlocks(root, renderToken) {
+  const blocks = findMermaidBlocks(root);
+  if (blocks.length === 0) return;
+  let mermaid;
+  try {
+    mermaid = await loadMermaid();
+  } catch (error) {
+    if (renderToken !== state.docRenderToken) return;
+    for (const codeEl of blocks) {
+      if (codeEl.parentElement) showMermaidError(codeEl.parentElement, error);
+    }
+    return;
+  }
+  if (renderToken !== state.docRenderToken) return;
+  for (const codeEl of blocks) {
+    await renderSingleMermaid(codeEl, mermaid, renderToken);
+  }
+}
+
 async function loadDoc(id, anchor = "", options = {}) {
   if (!id) return;
+  const renderToken = ++state.docRenderToken;
   stopHomeTitleTyping();
   setHomeTitleText();
   setMode("book");
   els.article.innerHTML = '<div class="loading">正在加载 Markdown 内容。</div>';
 
   const response = await fetch(`data/docs/${id}.json`, { cache: "no-cache" });
+  if (renderToken !== state.docRenderToken) return;
   if (!response.ok) {
     els.article.innerHTML =
       '<div class="error-box">这篇文档不在目录中，可能是英文文档、资源说明或已被移动。</div>';
@@ -893,10 +1010,12 @@ async function loadDoc(id, anchor = "", options = {}) {
   }
 
   const doc = await response.json();
+  if (renderToken !== state.docRenderToken) return;
   state.currentDoc = doc;
   els.breadcrumb.textContent = `${doc.groupTitle} / ${doc.relPath}`;
   els.docTitle.textContent = doc.title;
   els.article.innerHTML = doc.html;
+  renderMermaidBlocks(els.article, renderToken);
   renderOutline(doc.headings || []);
   updatePager(doc);
   renderNav();

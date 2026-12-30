@@ -17,6 +17,7 @@ const distRoot = path.join(repoRoot, "dist");
 const siteRoot = path.join(distRoot, "zh-cn");
 const publicRoot = path.join(repoRoot, "web", "public");
 const katexRoot = path.join(repoRoot, "node_modules", "katex", "dist");
+const mermaidBundle = path.join(repoRoot, "node_modules", "mermaid", "dist", "mermaid.min.js");
 const { validateData, collectAssetRefs } = require("../web/public/team-learning");
 
 async function ensureDir(dirPath) {
@@ -73,6 +74,10 @@ async function buildSite() {
 
   await copyDirectory(publicRoot, siteRoot);
   await copyDirectory(katexRoot, path.join(siteRoot, "vendor", "katex"));
+  await copyFilePreserveDir(
+    mermaidBundle,
+    path.join(siteRoot, "vendor", "mermaid", "mermaid.min.js"),
+  );
 
   const catalog = await collectCatalog({ withVersion: true });
   const github = await fetchGithubRepo().catch(() => ({

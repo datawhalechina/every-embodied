@@ -617,6 +617,34 @@ input {
   border-radius: 0;
 }
 
+.article .mermaid-diagram {
+  max-width: 100%;
+  margin: 20px 0;
+  padding: 16px;
+  overflow-x: auto;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  text-align: center;
+}
+
+.article .mermaid-diagram svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+}
+
+.article .mermaid-error {
+  margin: 16px 0 6px;
+  padding: 8px 12px;
+  color: var(--red);
+  background: rgba(223, 77, 67, 0.08);
+  border-left: 3px solid var(--red);
+  border-radius: 4px;
+  font-size: 0.9em;
+}
+
 .article .katex {
   font-size: 1.06em;
 }
