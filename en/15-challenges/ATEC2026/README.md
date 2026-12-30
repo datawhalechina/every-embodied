@@ -27,10 +27,10 @@ This is not a championship solution, and it does not guarantee any online scores
 
 | Task | Robot/Ability | Entry Point of This Directory | Public Conclusion Boundaries |
 |---|---|---|---|
-| Task A / L0 | B2Piper Off-road Hiking | [`L0-机器人徒步/`](../../../15-Challenge竞赛/ATEC2026/L0-robot-hiking) | Focus is on the official baseline, local evaluation, trajectory tracking, and checkpoint selection |
+| Task A / L0 | B2Piper Off-road Hiking | [`L0-机器人徒步/`](../../../15-Challenge竞赛/ATEC2026/L0-机器人徒步) | Focus is on the official baseline, local evaluation, trajectory tracking, and checkpoint selection |
 | Task B | B2-Piper Garbage Collection | [`TaskB-B2Piper/`](../../../15-Challenge竞赛/ATEC2026/TaskB-B2Piper) | Public complete debugging and observation boundaries; no fully verified final policy |
 | Task D | Box Pushing Over Obstacles | [`docs/03_公开方案与Logic-TARS.md`](docs/03-public-scheme-and-logic-tars.md) | Focus on the public Logic-TARS state machine, LiDAR, and action adaptation |
-| Task E / L0 | Piper Desk Organization | [`L0-桌面整理TaskE/`](../../../15-Challenge竞赛/ATEC2026/L0-desk-organizationTaskE) | The best online result for ACT seed1 best is [`15.00`], not a perfect solution |
+| Task E / L0 | Piper Desk Organization | [`L0-桌面整理TaskE/`](../../../15-Challenge竞赛/ATEC2026/L0-桌面整理TaskE) | The best online result for ACT seed1 best is [`15.00`], not a perfect solution |
 
 ## Recommended Reading
 
