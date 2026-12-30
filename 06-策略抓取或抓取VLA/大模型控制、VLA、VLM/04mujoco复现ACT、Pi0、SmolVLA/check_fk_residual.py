@@ -49,6 +49,8 @@ import os
 import sys
 import time
 from pathlib import Path
+from unittest.mock import patch
+import xml.etree.ElementTree as ET
 
 import numpy as np
 
@@ -58,8 +60,8 @@ if __name__ == "__main__" and os.environ.get("MUJOCO_GL", "") == "":
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
 
+from mujoco_env.mujoco_parser import MuJoCoParserClass  # noqa: E402
 from mujoco_env.y_env import SimpleEnv  # noqa: E402
-from test_collection_actions import make_env, robot_parser  # noqa: E402
 
 # Motion-frame criterion agreed in the issue thread: a frame counts as
 # moving when the largest per-joint change of observation.state since the
@@ -106,26 +108,48 @@ def load_episode_arrays(dataset_dir):
     return episodes, fps
 
 
+def _load_robot_parser(relative_xml):
+    """Load a robot XML with mesh paths resolved relative to this chapter."""
+    xml_path = ROOT / "asset" / relative_xml
+    tree = ET.parse(xml_path)
+    for node in tree.iter():
+        name = node.get("file")
+        if name:
+            candidates = (xml_path.parent / name, ROOT / "asset" / name)
+            path = next(p for p in candidates if p.is_file())
+            node.set("file", path.relative_to(ROOT).as_posix())
+    previous_cwd = Path.cwd()
+    try:
+        os.chdir(ROOT)
+        with patch("mujoco_env.mujoco_parser.get_monitor_size", return_value=(1920, 1080)):
+            return MuJoCoParserClass(
+                xml_string=ET.tostring(tree.getroot(), encoding="unicode"),
+                verbose=False,
+            )
+    finally:
+        os.chdir(previous_cwd)
+
+
 class FkResidualChecker:
     """Same-frame FK-residual check against a real robot model."""
 
-    def __init__(self, robot_xml="robotis_omy/omy.xml", n_arm=6):
-        env = make_env(n_arm=n_arm)
-        env.env = robot_parser(robot_xml)
+    def __init__(self, robot_xml="robotis_omy/omy.xml", n_arm=None):
+        env = SimpleEnv.__new__(SimpleEnv)
+        env.joint_names = []
+        env.env = _load_robot_parser(robot_xml)
         env._configure_robot_bindings()
         self.env = env
         self.joint_names = list(env.joint_names)
         self.ee_body_name = env.ee_body_name
-        if len(self.joint_names) != n_arm:
+        if n_arm is not None and len(self.joint_names) != n_arm:
             raise ValueError(
                 f"{robot_xml}: expected {n_arm} arm joints, got {len(self.joint_names)}: {self.joint_names}"
             )
 
     def fk_position(self, q_arm):
         """End-effector position (metres) for arm joint angles ``q_arm``."""
-        # set_qpos_joints already runs mj_forward; forward(q=None) is a no-op re-forward.
+        # set_qpos_joints runs mj_forward internally; no extra forward() call needed.
         self.env.env.set_qpos_joints(joint_names=self.joint_names, qpos=np.asarray(q_arm, dtype=np.float64))
-        self.env.env.forward(q=None, increase_tick=False)
         p, _ = self.env.env.get_pR_body(body_name=self.ee_body_name)
         return np.asarray(p, dtype=np.float64)
 
@@ -138,6 +162,8 @@ class FkResidualChecker:
         n_arm = len(self.joint_names)
         if states.shape[0] != actions.shape[0]:
             raise ValueError(f"frame count mismatch: state {states.shape[0]} vs action {actions.shape[0]}")
+        if states.shape[1] < n_arm:
+            raise ValueError(f"state dim {states.shape[1]} < arm joints {n_arm}; check joint order/units")
         if actions.shape[1] < n_arm:
             raise ValueError(f"action dim {actions.shape[1]} < arm joints {n_arm}; check joint order/units")
 
@@ -161,15 +187,19 @@ class FkResidualChecker:
 def check_dataset(
     dataset_dir,
     robot_xml="robotis_omy/omy.xml",
+    n_arm=None,
     residual_threshold=DEFAULT_RESIDUAL_THRESHOLD,
     motion_threshold=DEFAULT_MOTION_THRESHOLD,
+    deadline=None,
 ):
-    checker = FkResidualChecker(robot_xml=robot_xml)
+    checker = FkResidualChecker(robot_xml=robot_xml, n_arm=n_arm)
     episodes, fps = load_episode_arrays(dataset_dir)
 
     all_residuals = []
     n_motion = 0
     for states, actions in episodes:
+        if deadline is not None and time.monotonic() > deadline:
+            raise TimeoutError("TIME BUDGET EXCEEDED")
         residuals, motion_idx = checker.episode_residuals(states, actions, motion_threshold)
         all_residuals.extend(residuals.tolist())
         n_motion += len(motion_idx)
@@ -220,20 +250,28 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--data", default=str(ROOT / "demo_data_example"), help="LeRobot dataset dir")
     parser.add_argument("--robot", default="robotis_omy/omy.xml", help="robot XML relative to asset/")
-    parser.add_argument("--n-arm", type=int, default=6, help="number of arm joints")
+    parser.add_argument(
+        "--n-arm",
+        type=int,
+        default=None,
+        help="expected number of arm joints (default: infer from robot XML)",
+    )
     parser.add_argument("--threshold", type=float, default=DEFAULT_RESIDUAL_THRESHOLD)
     parser.add_argument("--motion-threshold", type=float, default=DEFAULT_MOTION_THRESHOLD)
     parser.add_argument("--budget", type=float, default=120.0, help="wall-clock budget in seconds")
     args = parser.parse_args(argv)
 
     deadline = time.monotonic() + args.budget
-    report = check_dataset(
-        args.data,
-        robot_xml=args.robot,
-        residual_threshold=args.threshold,
-        motion_threshold=args.motion_threshold,
-    )
-    if time.monotonic() > deadline:
+    try:
+        report = check_dataset(
+            args.data,
+            robot_xml=args.robot,
+            n_arm=args.n_arm,
+            residual_threshold=args.threshold,
+            motion_threshold=args.motion_threshold,
+            deadline=deadline,
+        )
+    except TimeoutError:
         print("TIME BUDGET EXCEEDED", file=sys.stderr)
         return 2
     print(format_report(report))
