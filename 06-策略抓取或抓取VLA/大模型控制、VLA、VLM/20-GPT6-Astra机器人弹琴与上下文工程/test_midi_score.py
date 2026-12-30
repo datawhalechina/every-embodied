@@ -65,6 +65,25 @@ class MidiImportTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 import_score(self.path, "Bad boundary", {1: "right"}, start, end)
 
+    def test_excerpt_starts_at_a_release_after_accumulated_tick_deltas(self):
+        self.right[0].time = 48
+        self.right[1].time = 96
+        self.save()
+        plan, _ = import_score(self.path, "Excerpt", {1: "right"}, start_seconds=0.3)
+        self.assertEqual([note["midi"] for note in plan["notes"]], [67])
+        self.assertEqual(plan["notes"][0]["start_beat"], 0.5)
+        with self.assertRaisesRegex(ValueError, "cuts a held note"):
+            import_score(self.path, "Bad boundary", {1: "right"}, start_seconds=0.3 - 1 / 480)
+
+    def test_excerpt_ends_at_the_next_attack_after_accumulated_tick_deltas(self):
+        self.right[1].time = 576
+        self.right[2].time = 288
+        self.save()
+        plan, _ = import_score(self.path, "Excerpt", {1: "right"}, end_seconds=1.8)
+        self.assertEqual([note["midi"] for note in plan["notes"]], [60])
+        with self.assertRaisesRegex(ValueError, "cuts a held note"):
+            import_score(self.path, "Bad boundary", {1: "right"}, end_seconds=1.8 + 1 / 480)
+
     def test_separate_left_track_can_play_simultaneously(self):
         left = mido.MidiTrack([
             mido.Message("note_on", note=48, velocity=64, time=0),

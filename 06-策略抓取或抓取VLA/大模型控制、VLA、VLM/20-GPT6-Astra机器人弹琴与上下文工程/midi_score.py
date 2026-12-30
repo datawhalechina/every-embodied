@@ -107,10 +107,11 @@ def import_score(path, title, track_hands, start_seconds=0.0, end_seconds=None,
     original = read_notes(midi, track_hands)
     end_seconds = end_seconds if end_seconds is not None else max(note["end_seconds"] for note in original)
     chosen = []
+    tolerance = 1e-9
     for note in original:
-        if note["end_seconds"] <= start_seconds or note["start_seconds"] >= end_seconds:
+        if note["end_seconds"] <= start_seconds + tolerance or note["start_seconds"] >= end_seconds - tolerance:
             continue
-        if note["start_seconds"] < start_seconds - 1e-9 or note["end_seconds"] > end_seconds + 1e-9:
+        if note["start_seconds"] < start_seconds - tolerance or note["end_seconds"] > end_seconds + tolerance:
             raise ValueError("An excerpt boundary cuts a held note; move the boundary to a release")
         chosen.append(note)
     if not chosen:
