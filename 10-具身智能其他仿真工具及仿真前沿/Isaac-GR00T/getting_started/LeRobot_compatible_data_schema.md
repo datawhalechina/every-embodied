@@ -254,5 +254,5 @@ GR00T LeRobot是标准LeRobot格式的一种变体，具有更多固定要求：
 
 ## 示例
 
-请参阅[示例数据集](../../demo_data/robot_sim.PickNPlace/)以获取完整参考。
+请参阅[示例数据集](../demo_data/robot_sim.PickNPlace/)以获取完整参考。
 
