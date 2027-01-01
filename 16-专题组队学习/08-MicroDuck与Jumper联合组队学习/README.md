@@ -3,9 +3,16 @@
 本目录为 Datawhale 第 87 期组队学习 **「08）MicroDuck 与 Jumper（跳跳）联合专题」** 统一入口：**12 月 14 日正式开始，共 21 天（至 01 月 04 日 03:00）**。
 
 - 完整视频展示与招募介绍：[招募文案.md](./招募文案.md)
-- [▶ 观看补充演示视频（微信原文，选看）](https://mp.weixin.qq.com/s/uj9twKODY0bElC87Afg_dw)
 - 详细实操规范、项目选项与故障排查清单：[学习指南.md](./学习指南.md)
 - 两个原专题入口：[MicroDuck 原专题](../05-MicroDuck运动策略与任务开发专题/README.md) · [Jumper 螃蟹机器人原专题](../07-Jumper螃蟹机器人专题/README.md)
+
+**选看 · MicroDuck 踏雪留痕（52 秒）**
+
+[![点击播放作者短片《MicroDuck 雪地行走》](https://kabilankb.github.io/microduck-snow/media/poster.jpg)](https://kabilankb.github.io/microduck-snow/media/microduck_in_the_snow.mp4)
+
+[▶ 播放雪地短片](https://kabilankb.github.io/microduck-snow/media/microduck_in_the_snow.mp4) · [对照平地训练画面](https://kabilankb.github.io/microduck-snow/media/training.mp4) · [作者项目页](https://kabilankb.github.io/microduck-snow/) · [中文复现教程](https://mp.weixin.qq.com/s/uj9twKODY0bElC87Afg_dw)
+
+小鸭子只在平地上学过走路。换到可变形的积雪上，看看它落脚时雪面怎样下陷，抬脚后又留下怎样的脚印。短片由作者用雪地仿真记录渲染而成。
 
 ## 第 87 期 21 天任务与直达入口（12 月 14 日 – 01 月 04 日）
 
